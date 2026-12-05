@@ -178,6 +178,10 @@
   <details class="howto">
     <summary>はじめての方へ(使い方)</summary>
     <div class="body">
+      <div class="tip">
+        <b>課題整理総括表について</b>
+        <p>作成は義務ではありませんが、使うことが推奨されています。自治体によっては提出を求められる場合もあります。</p>
+      </div>
       <ol>
         <li>認定情報(認定調査票・主治医意見書・特記事項)の<b>個人情報をすべてマスキング</b>し、AIに添付して渡します。すると課題整理総括表のSkillが発動して、24項目の評価が作られます。
           <div class="tip">
@@ -281,8 +285,8 @@
 </div>
 <div class="toast" id="toast" aria-live="polite">コピーしました</div>
 
-<script src="samples.js?v=20261030"></script>
-<script src="personas.js?v=20261030"></script>
+<script src="samples.js?v=20261129"></script>
+<script src="personas.js?v=20261129"></script>
 <script>
 'use strict';
 
@@ -1168,6 +1172,12 @@ window.addEventListener('message',(e)=>{
     receiving=false;
   });
 })();
+/* ===== 予防プランのタブからの問い合わせに、課題整理総括表の出力・意向・利用者名を返す ===== */
+window.addEventListener('message',(e)=>{
+  if(e.source!==window.parent) return;
+  const d=e.data; if(!d || d.cmTool!=='hub' || d.type!=='get-issue') return;
+  window.parent.postMessage({cmTool:'issue', type:'issue-data', text:$('src').value, wish:$('wishText').value, name:$('userName').value},'*');
+});
 /* サンプル(架空の事例)の選択欄 */
 if(window.cmMountSamples) cmMountSamples();
 </script>

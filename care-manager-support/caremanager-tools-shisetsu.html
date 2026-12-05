@@ -32,9 +32,14 @@ body{margin:0;background:#F6F1E7}
 #shisetsu-app label{display:block;font-size:12px;color:var(--sc-sub);margin-bottom:2px}
 #shisetsu-app input[type=text],#shisetsu-app input[type=date],#shisetsu-app input[type=time],#shisetsu-app select,#shisetsu-app textarea{width:100%;padding:7px 9px;border:1px solid var(--sc-line);border-radius:6px;font:inherit;background:#fff}
 #shisetsu-app textarea{resize:vertical}
-#shisetsu-app .sc-seg{display:inline-flex;border:2px solid var(--sc-main);border-radius:8px;overflow:hidden}
-#shisetsu-app .sc-seg button{border:none;background:#fff;padding:8px 22px;font:inherit;cursor:pointer;color:var(--sc-main);font-weight:bold}
-#shisetsu-app .sc-seg button.is-on{background:var(--sc-main);color:#fff}
+#shisetsu-app .sc-seg{display:flex;flex-wrap:wrap;gap:10px}
+#shisetsu-app .sc-seg button{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--sc-main);background:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer;color:var(--sc-main);font-weight:bold;box-shadow:0 2px 0 rgba(10,80,68,.25);transition:background .15s,transform .05s,box-shadow .05s}
+#shisetsu-app .sc-seg button::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-sizing:border-box;flex:none}
+#shisetsu-app .sc-seg button:hover{background:var(--sc-main-l)}
+#shisetsu-app .sc-seg button:active{transform:translateY(2px);box-shadow:none}
+#shisetsu-app .sc-seg button:focus-visible{outline:3px solid var(--sc-accent);outline-offset:2px}
+#shisetsu-app .sc-seg button.is-on{background:var(--sc-main);color:#fff;border-color:var(--sc-deep);box-shadow:0 2px 0 var(--sc-deep)}
+#shisetsu-app .sc-seg button.is-on::before{background:#fff;box-shadow:inset 0 0 0 3px var(--sc-main)}
 #shisetsu-app .sc-btn{display:inline-block;border:1px solid var(--sc-main);background:#fff;color:var(--sc-main);padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px;margin:2px 4px 2px 0}
 #shisetsu-app .sc-btn.is-primary{background:var(--sc-main);color:#fff}
 #shisetsu-app .sc-btn.is-small{padding:3px 9px;font-size:12px}
@@ -84,13 +89,13 @@ body{margin:0;background:#F6F1E7}
   <header class="sc-app">
     <h1>施設ケアプラン 転記アシスト</h1>
     <span class="sc-badge" id="sc-type-badge">特養</span>
-    <span class="sc-ver">施設サービス計画書 第1表〜第4表（特養・老健）</span>
+    <span class="sc-ver">施設サービス計画書 第1表〜第4表（特養・老健・グループホーム）</span>
   </header>
   <details class="sc-howto">
     <summary>はじめての方へ(使い方)</summary>
     <div class="b">
       <ol>
-        <li>認定情報(認定調査票・主治医意見書)の<b>個人情報をすべてマスキング</b>し、AIに添付して「施設ケアプランを作成して」と送ります。施設ケアプランのSkillが発動して、医療情報の整理表・第1表・第2表・要確認リストの下書きが作られます。特養か老健かも一緒に伝えてください。</li>
+        <li>認定情報(認定調査票・主治医意見書)の<b>個人情報をすべてマスキング</b>し、AIに添付して「施設ケアプランを作成して」と送ります。施設ケアプランのSkillが発動して、医療情報の整理表・第1表・第2表・要確認リストの下書きが作られます。特養か老健かも一緒に伝えてください。<br>グループホームの場合は「グループホームのプランを作成して」と送ると、グループホーム用のSkillが発動します。主治医意見書に認知症の診断名があるかも確認されます。読み込むと施設種別が自動で「グループホーム」になり、帳票の表題が「認知症対応型共同生活介護計画書」、作成者欄が「計画作成担当者」に切り替わります。</li>
         <li>返ってきた出力を全文コピーし、「① 入力」の貼り付け欄に貼り付けて「読み込む」を押します。</li>
         <li>利用者名と、面談で確認した本人・家族の意向を入力します。AI出力の「※参考：認定調査時の主訴」は入所前の困りごとなので、施設での生活への意向に書き換えてください。</li>
         <li>「③ 施設マスタ」に施設名・標準の日課・入浴曜日を一度登録しておくと、第4表(日課計画表)・第3表(週間サービス計画表)が自動で組み立てられます。</li>
@@ -121,8 +126,9 @@ body{margin:0;background:#F6F1E7}
       <div class="sc-seg" id="sc-type-seg">
         <button data-type="tokuyo" class="is-on">特養（介護老人福祉施設）</button>
         <button data-type="roken">老健（介護老人保健施設）</button>
+        <button data-type="gh">グループホーム（認知症対応型共同生活介護）</button>
       </div>
-      <p class="sc-note">切り替えると、担当職種の候補（配置医師⇔施設医師、生活相談員⇔支援相談員 など）が変わります。</p>
+      <p class="sc-note">切り替えると、担当職種の候補（配置医師⇔施設医師、生活相談員⇔支援相談員 など）が変わります。グループホームでは、帳票の表題と作成者欄も切り替わります。</p>
       <button class="sc-btn is-small" id="sc-type-replace">貼り付け済みの担当職種を、この施設種別の呼び方に置き換える</button>
     </div>
 
@@ -145,15 +151,15 @@ body{margin:0;background:#F6F1E7}
         <div><label>生年月日</label><input type="text" id="f-birth" placeholder="例：昭和26年11月3日"></div>
         <div><label>住所</label><input type="text" id="f-addr" placeholder="空欄でも可"></div>
         <div><label>要介護状態区分</label>
-          <select id="f-care"><option value="">選択</option><option>要介護1</option><option>要介護2</option><option>要介護3</option><option>要介護4</option><option>要介護5</option></select></div>
+          <select id="f-care"><option value="">選択</option><option>要支援2</option><option>要介護1</option><option>要介護2</option><option>要介護3</option><option>要介護4</option><option>要介護5</option></select></div>
         <div><label>認定日</label><input type="text" id="f-nintei" placeholder="例：令和8年7月15日"></div>
         <div><label>認定の有効期間</label><input type="text" id="f-kikan" placeholder="例：令和8年6月10日〜令和9年6月30日"></div>
         <div><label>作成区分</label><select id="f-kubun"><option>初回</option><option>紹介</option><option>継続</option></select></div>
         <div><label>認定状況</label><select id="f-ninteijo"><option>認定済</option><option>申請中</option></select></div>
         <div><label>計画作成者 氏名</label><input type="text" id="f-author"></div>
-        <div><label>計画作成者 職種</label><input type="text" id="f-author-job" value="介護支援専門員"></div>
-        <div><label>施設サービス計画作成（変更）日</label><input type="text" id="f-date" placeholder="例：令和8年12月1日"></div>
-        <div><label>初回施設サービス計画作成日</label><input type="text" id="f-first" placeholder="例：令和8年12月1日"></div>
+        <div><label>計画作成者 職種（グループホームは計画作成担当者）</label><input type="text" id="f-author-job" value="介護支援専門員"></div>
+        <div><label data-lbl="date">施設サービス計画作成（変更）日</label><input type="text" id="f-date" placeholder="例：令和8年12月1日"></div>
+        <div><label data-lbl="first">初回施設サービス計画作成日</label><input type="text" id="f-first" placeholder="例：令和8年12月1日"></div>
       </div>
       <p class="sc-note">施設名・所在地は「③ 施設マスタ」で一度登録すれば、毎回自動で入ります。</p>
     </div>
@@ -178,6 +184,7 @@ body{margin:0;background:#F6F1E7}
     <div class="sc-card">
       <h2>参考情報（AI出力より・帳票には載りません）</h2>
       <div class="sc-grid">
+        <div><label>入居要件の確認（グループホーム）</label><div class="sc-ref" id="sc-ref-youken">（グループホームの出力を読み込むと表示されます）</div></div>
         <div><label>医療情報の整理表</label><div class="sc-ref" id="sc-ref-iryo">（読み込むと表示されます）</div></div>
         <div><label>要確認リスト</label><div class="sc-ref" id="sc-ref-kakunin">（読み込むと表示されます）</div></div>
       </div>
@@ -283,12 +290,21 @@ body{margin:0;background:#F6F1E7}
 
   var STAFF = {
     tokuyo:['介護職員','看護職員','生活相談員','管理栄養士','機能訓練指導員','配置医師','歯科医師・歯科衛生士','介護支援専門員','家族','全職員','地域ボランティア'],
-    roken:['介護職員','看護職員','支援相談員','管理栄養士','理学療法士・作業療法士・言語聴覚士','施設医師','歯科医師・歯科衛生士','介護支援専門員','家族','全職員','地域ボランティア']
+    roken:['介護職員','看護職員','支援相談員','管理栄養士','理学療法士・作業療法士・言語聴覚士','施設医師','歯科医師・歯科衛生士','介護支援専門員','家族','全職員','地域ボランティア'],
+    gh:['本人','介護職員','計画作成担当者','管理者','看護職員（配置・連携がある場合）','協力医療機関の医師','かかりつけ医（訪問診療）','精神科医','訪問歯科','薬剤師','家族','なじみの友人・知人','地域住民','ボランティア','全職員']
   };
   var REPLACE = {
     roken:[['配置医師','施設医師'],['配置医','施設医師'],['嘱託医','施設医師'],['生活相談員','支援相談員'],['機能訓練指導員','理学療法士・作業療法士']],
-    tokuyo:[['施設医師','配置医師'],['支援相談員','生活相談員'],['理学療法士・作業療法士・言語聴覚士','機能訓練指導員'],['理学療法士・作業療法士','機能訓練指導員']]
+    tokuyo:[['施設医師','配置医師'],['支援相談員','生活相談員'],['理学療法士・作業療法士・言語聴覚士','機能訓練指導員'],['理学療法士・作業療法士','機能訓練指導員']],
+    gh:[['配置医師','協力医療機関の医師'],['施設医師','協力医療機関の医師'],['嘱託医','協力医療機関の医師'],['生活相談員','計画作成担当者'],['支援相談員','計画作成担当者'],['介護支援専門員','計画作成担当者']]
   };
+  var TYPE_LABEL = {tokuyo:'特養', roken:'老健', gh:'グループホーム'};
+  function isGH(){ return state.type==='gh'; }
+  /* 帳票の表題(グループホームは認知症対応型共同生活介護計画書。要支援2は介護予防) */
+  function planTitle(){
+    if(!isGH()) return '施設サービス計画書';
+    return (val('f-care')==='要支援2'?'介護予防':'')+'認知症対応型共同生活介護計画書';
+  }
 
   var DEFAULT_MASTER = {
     facility:'', address:'',
@@ -337,9 +353,17 @@ body{margin:0;background:#F6F1E7}
   /* ---------- 施設種別 ---------- */
   function setType(t){
     state.type=t;
-    $$('#sc-type-seg button').forEach(function(b){ b.classList.toggle('is-on', b.getAttribute('data-type')===t); });
-    $('#sc-type-badge').textContent = t==='roken'?'老健':'特養';
+    $$('#sc-type-seg button').forEach(function(b){ var on=b.getAttribute('data-type')===t; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    $('#sc-type-badge').textContent = TYPE_LABEL[t]||'特養';
     $('#sc-staff-list').innerHTML = STAFF[t].map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+    var job=$('#f-author-job');
+    if(job){
+      if(t==='gh' && (!job.value || job.value==='介護支援専門員')) job.value='計画作成担当者';
+      if(t!=='gh' && job.value==='計画作成担当者') job.value='介護支援専門員';
+    }
+    var ld=root.querySelector('[data-lbl="date"]'), lf=root.querySelector('[data-lbl="first"]');
+    if(ld) ld.textContent = t==='gh'?'計画作成（変更）日':'施設サービス計画作成（変更）日';
+    if(lf) lf.textContent = t==='gh'?'初回計画作成日':'初回施設サービス計画作成日';
   }
   $$('#sc-type-seg button').forEach(function(b){ b.addEventListener('click',function(){ setType(b.getAttribute('data-type')); }); });
   $('#sc-type-replace').addEventListener('click',function(){
@@ -390,7 +414,7 @@ body{margin:0;background:#F6F1E7}
   }
   function parseFields(line){
     var o={};
-    line.split(/[／\/]/).forEach(function(part){
+    line.split(/\s+[／\/]\s+|／/).forEach(function(part){
       var m=part.match(/^\s*([^：:]+?)\s*[：:]\s*(.*)$/);
       if(m) o[m[1].trim()]=m[2].trim();
     });
@@ -409,11 +433,11 @@ body{margin:0;background:#F6F1E7}
       var services=[], cur=null;
       svcPart.split('\n').forEach(function(line){
         var ln=line.trim(); if(!ln) return;
-        if(/^[・･]/.test(ln) && !/担当者\s*[：:]/.test(ln)){ cur={content:ln.replace(/^[・･]\s*/,''),staff:'',freq:'',period:'',tags:''}; services.push(cur); }
+        if(/^[・･]/.test(ln) && !/担当者\s*[：:]/.test(ln)){ cur={content:ln.replace(/^[・･]\s*/,'').replace(/^サービス内容\s*[：:]\s*/,''),staff:'',freq:'',period:'',tags:''}; services.push(cur); }
         else if(/担当者\s*[：:]/.test(ln)){
           if(!cur){ cur={content:'',staff:'',freq:'',period:'',tags:''}; services.push(cur); }
           var f=parseFields(ln.replace(/^[・･]\s*/,''));
-          cur.staff=f['担当者']||''; cur.freq=f['頻度']||''; cur.period=f['期間']||''; cur.tags=f['日課連携']||'';
+          cur.staff=f['担当者']||''; cur.freq=f['頻度']||''; cur.period=f['期間']||''; cur.tags=f['日課連携']||f['生活の流れ']||'';
           if(/^[・･]/.test(ln)&&!cur.content){ }
         }
         else if(cur && !cur.staff){ cur.content+=ln; }
@@ -426,6 +450,7 @@ body{margin:0;background:#F6F1E7}
     var t=norm(raw);
     var res={};
     res.iryo = section(t, /■\s*医療情報の整理表[^\n]*\n/, /\n\s*━{3,}\s*\n\s*■/);
+    res.youken = section(t, /■\s*入居要件の確認[^\n]*\n/, /\n\s*━{3,}\s*\n\s*■/).replace(/^━+\s*/,'');
     res.kakunin = section(t, /■\s*要確認リスト[^\n]*\n/, /\n\s*(━{3,}|この内容は認定情報)/).replace(/^━+\s*/,'');
     var p1 = section(t, /■\s*第1表[^\n]*\n/, /\n\s*━{3,}\s*\n\s*■/) || t;
     p1 = '\n'+p1.replace(/^━+\s*/,'');
@@ -439,6 +464,7 @@ body{margin:0;background:#F6F1E7}
     var lm=t.match(/長期目標は\s*([^、,，\n）)]+?)\s*[、,，]/); res.longDef = lm?lm[1].replace(/（.*$/,'').trim():'';
     var tm=t.match(/施設種別[^\n]*?(特養|老健)と仮定/) || t.match(/(老健)への新規入所/);
     res.type = tm?tm[1]:'';
+    if(/認知症対応型共同生活介護計画書|■\s*入居要件の確認/.test(t)) res.type='グループホーム';
     return res;
   }
   /* 個人情報らしき記載の検出(課題整理総括表のタブと同じルール。操作は止めず注意だけ出す) */
@@ -474,10 +500,13 @@ body{margin:0;background:#F6F1E7}
     if(r.needs.length) state.needs=r.needs;
     $('#sc-ref-iryo').textContent = r.iryo||'（見つかりませんでした）';
     $('#sc-ref-kakunin').textContent = r.kakunin||'（見つかりませんでした）';
-    if(r.type==='老健') setType('roken'); else if(r.type==='特養') setType('tokuyo');
+    if(r.type==='老健') setType('roken'); else if(r.type==='特養') setType('tokuyo'); else if(r.type==='グループホーム') setType('gh');
+    $('#sc-ref-youken').textContent = r.youken||'（グループホームの出力を読み込むと表示されます）';
+    var noDx = r.type==='グループホーム' && (!r.youken || /診断名なし|要確認】/.test(r.youken));
     var svcN=r.needs.reduce(function(a,n){return a+n.services.length;},0);
     var warn=checkPrivacy(raw);
-    box.innerHTML = '<div class="sc-okbox">読み込みました：ニーズ '+r.needs.length+'件／援助内容 '+svcN+'件'+(r.type?('（AI出力では「'+r.type+'」と仮定）'):'')+'。「② 第2表の編集」で確認できます。</div>'+
+    box.innerHTML = '<div class="sc-okbox">読み込みました：ニーズ '+r.needs.length+'件／援助内容 '+svcN+'件'+(r.type?('（AI出力では「'+r.type+'」）'):'')+'。「② 第2表の編集」で確認できます。</div>'+
+      (noDx?'<div class="sc-warnbox">認知症の診断名が確認できていません。グループホームは認知症の診断がある方が対象です。入居前に主治医の診断書などで確認してください。</div>':'')+
       (warn.length?'<div class="sc-warnbox">個人情報が含まれている可能性があります（'+warn.join('、')+'）。マスキングを確認してください。※誤検出のこともあります。</div>':'')+
       (r.needs.length?'':'<div class="sc-warnbox">第2表（▼ニーズ）が見つかりませんでした。Skillの出力形式を確認してください。</div>');
     renderNeeds();
@@ -486,7 +515,7 @@ body{margin:0;background:#F6F1E7}
     if(!confirm('入力内容をすべて消します。よろしいですか？（施設マスタは消えません）')) return;
     ['sc-paste','f-name','f-birth','f-addr','f-nintei','f-kikan','f-author','f-date','f-first','f-ikou-self','f-bunseki','f-shinsa','f-houshin','f-long-def','f-short-def'].forEach(function(id){setVal(id,'');});
     setVal('f-care',''); state.needs=[]; state.family=[{rel:'',text:''}]; renderFamily(); renderNeeds();
-    $('#sc-ref-iryo').textContent='（読み込むと表示されます）'; $('#sc-ref-kakunin').textContent='（読み込むと表示されます）'; $('#sc-parse-msg').innerHTML='';
+    $('#sc-ref-iryo').textContent='（読み込むと表示されます）'; $('#sc-ref-kakunin').textContent='（読み込むと表示されます）'; $('#sc-ref-youken').textContent='（グループホームの出力を読み込むと表示されます）'; $('#sc-parse-msg').innerHTML='';
     $('#sc-print-area').innerHTML=''; toast('入力を消しました');
   });
 
@@ -580,20 +609,25 @@ body{margin:0;background:#F6F1E7}
     var kub=val('f-kubun'), nj=val('f-ninteijo');
     function mark(opts,sel){ return opts.map(function(o){return o===sel?'〔'+o+'〕':o;}).join('・'); }
     return '<div class="sc-sheet" data-sheet="s1">'+
-      '<div class="sc-sheet-title"><span class="no">第1表</span><span class="t">施設サービス計画書（１）</span><span>作成年月日　'+esc(val('f-date'))+'</span></div>'+
+      '<div class="sc-sheet-title"><span class="no">第1表</span><span class="t"'+(isGH()?' style="letter-spacing:.05em"':'')+'>'+planTitle()+'（１）</span><span>作成年月日　'+esc(val('f-date'))+'</span></div>'+
       '<div style="text-align:right;margin-bottom:4px">'+mark(['初回','紹介','継続'],kub)+'　　'+mark(['認定済','申請中'],nj)+'</div>'+
       '<div class="sc-meta">'+
         '<div><span class="k">利用者名</span>'+esc(val('f-name'))+' 殿　<span class="k">生年月日</span>'+esc(val('f-birth'))+'</div>'+
         '<div><span class="k">住所</span>'+esc(val('f-addr'))+'</div>'+
-        '<div><span class="k">施設サービス計画作成者氏名及び職種</span>'+esc(val('f-author'))+'（'+esc(val('f-author-job'))+'）</div>'+
-        '<div><span class="k">施設サービス計画作成介護保険施設名及び所在地</span>'+esc(master.facility)+'　'+esc(master.address)+'</div>'+
-        '<div><span class="k">施設サービス計画作成（変更）日</span>'+esc(val('f-date'))+'</div>'+
-        '<div><span class="k">初回施設サービス計画作成日</span>'+esc(val('f-first'))+'</div>'+
+        (isGH()
+          ? '<div><span class="k">計画作成担当者氏名</span>'+esc(val('f-author'))+(val('f-author-job')&&val('f-author-job')!=='計画作成担当者'?'（'+esc(val('f-author-job'))+'）':'')+'</div>'+
+            '<div><span class="k">事業所名及び所在地</span>'+esc(master.facility)+'　'+esc(master.address)+'</div>'+
+            '<div><span class="k">計画作成（変更）日</span>'+esc(val('f-date'))+'</div>'+
+            '<div><span class="k">初回計画作成日</span>'+esc(val('f-first'))+'</div>'
+          : '<div><span class="k">施設サービス計画作成者氏名及び職種</span>'+esc(val('f-author'))+'（'+esc(val('f-author-job'))+'）</div>'+
+            '<div><span class="k">施設サービス計画作成介護保険施設名及び所在地</span>'+esc(master.facility)+'　'+esc(master.address)+'</div>'+
+            '<div><span class="k">施設サービス計画作成（変更）日</span>'+esc(val('f-date'))+'</div>'+
+            '<div><span class="k">初回施設サービス計画作成日</span>'+esc(val('f-first'))+'</div>')+
         '<div><span class="k">認定日</span>'+esc(val('f-nintei'))+'</div>'+
         '<div><span class="k">認定の有効期間</span>'+esc(val('f-kikan'))+'</div>'+
       '</div>'+
       '<table class="sc-f"><colgroup><col style="width:17%"><col></colgroup>'+
-        '<tr><th>要介護状態区分</th><td>'+['要介護1','要介護2','要介護3','要介護4','要介護5'].map(function(c){return c===val('f-care')?'〔'+c+'〕':c;}).join('・')+'</td></tr>'+
+        '<tr><th>要介護状態区分</th><td>'+(isGH()?['要支援2','要介護1','要介護2','要介護3','要介護4','要介護5']:['要介護1','要介護2','要介護3','要介護4','要介護5']).map(function(c){return c===val('f-care')?'〔'+c+'〕':c;}).join('・')+'</td></tr>'+
         '<tr><th>利用者及び家族の<br>生活に対する意向を<br>踏まえた課題分析の結果</th>'+td(ikou+(bunseki?'\n\n【課題分析の結果】\n'+bunseki:''),' style="height:150px" data-copyk="意向"')+'</tr>'+
         '<tr><th>介護認定審査会の<br>意見及びサービスの<br>種類の指定</th>'+td(val('f-shinsa'),' style="height:50px" data-copyk="審査会"')+'</tr>'+
         '<tr><th>総合的な援助の<br>方針</th>'+td(val('f-houshin'),' style="height:130px" data-copyk="方針"')+'</tr>'+
@@ -614,7 +648,7 @@ body{margin:0;background:#F6F1E7}
       });
     });
     return '<div class="sc-sheet" data-sheet="s2">'+
-      '<div class="sc-sheet-title"><span class="no">第2表</span><span class="t">施設サービス計画書（２）</span><span>作成年月日　'+esc(val('f-date'))+'</span></div>'+
+      '<div class="sc-sheet-title"><span class="no">第2表</span><span class="t"'+(isGH()?' style="letter-spacing:.05em"':'')+'>'+planTitle()+'（２）</span><span>作成年月日　'+esc(val('f-date'))+'</span></div>'+
       '<div class="sc-meta"><div><span class="k">利用者名</span>'+esc(val('f-name'))+' 殿</div><div></div></div>'+
       '<table class="sc-f"><colgroup><col style="width:13%"><col style="width:12%"><col style="width:7%"><col style="width:12%"><col style="width:7%"><col style="width:25%"><col style="width:9%"><col style="width:8%"><col style="width:7%"></colgroup>'+
       '<tr><th rowspan="2">生活全般の解決す<br>べき課題（ニーズ）</th><th colspan="4">目標</th><th colspan="4">援助内容</th></tr>'+
@@ -713,7 +747,7 @@ body{margin:0;background:#F6F1E7}
   /* 印刷は専用の見えないiframeで行う（居宅版など他のタブの内容が混ざらないように） */
   function printSheets(sheets){
     var css=(document.getElementById('sc-style')||{}).textContent||'';
-    var html='<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>施設サービス計画書</title><style>'+css+
+    var html='<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>'+planTitle()+'</title><style>'+css+
       ' body{margin:0;background:#fff} #shisetsu-app [contenteditable]{outline:none}</style></head><body><div id="shisetsu-app">'+
       sheets.map(function(x){return x.outerHTML;}).join('')+'</div></body></html>';
     var f=document.createElement('iframe');

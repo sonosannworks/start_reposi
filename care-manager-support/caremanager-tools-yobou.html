@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>介護予防サービス・支援計画書 転記アシスト(AI貼り付け版) | sonosann Web&AIサポート</title>
+<style id="yb-style">
+/* ===== 予防プランタブ：すべて #yobou-app 配下に限定（他のタブと衝突しないため） ===== */
+body{margin:0;background:#F3EFF8}
+#yobou-app{--yb-main:#5E4A8C;--yb-deep:#45356A;--yb-main-l:#ECE6F5;--yb-line:#DAD5E3;--yb-text:#26232E;--yb-sub:#625D6E;--yb-warn:#9A5B0B;--yb-mincho:"Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;color:var(--yb-text);font-size:14.5px;line-height:1.7;max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+#yobou-app *{box-sizing:border-box}
+#yobou-app header.yb-app{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:6px 2px 14px;border-bottom:2px solid var(--yb-main);margin-bottom:12px}
+#yobou-app h1{font-family:var(--yb-mincho);font-size:24px;font-weight:600;margin:0;color:var(--yb-deep);letter-spacing:.04em}
+#yobou-app .yb-ver{font-size:12px;color:#8A8596;letter-spacing:.06em}
+#yobou-app details.yb-howto{background:#fff;border:1px solid var(--yb-line);border-radius:10px;margin-bottom:12px}
+#yobou-app details.yb-howto summary{padding:12px 18px;font-weight:600;color:var(--yb-deep);cursor:pointer}
+#yobou-app details.yb-howto .b{padding:0 18px 16px;font-size:13.5px;color:var(--yb-sub)}
+#yobou-app details.yb-howto ol,#yobou-app details.yb-howto ul{padding-left:1.4em;margin:4px 0}
+#yobou-app .yb-privacy{margin-top:10px;border:1px solid #E5C9A8;background:#FFF8EF;border-radius:8px;padding:10px 14px}
+#yobou-app footer.yb-foot{margin-top:40px;text-align:center;font-size:12px;color:#8A8596;line-height:2}
+#yobou-app .yb-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--yb-main);margin:12px 0 16px}
+#yobou-app .yb-tab{border:1px solid var(--yb-line);border-bottom:none;background:#f6f4f9;padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:14px;color:var(--yb-text);font-family:inherit}
+#yobou-app .yb-tab.is-active{background:var(--yb-main);color:#fff;border-color:var(--yb-main);font-weight:bold}
+#yobou-app .yb-panel{display:none}
+#yobou-app .yb-panel.is-active{display:block}
+#yobou-app .yb-card{background:#fff;border:1px solid var(--yb-line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+#yobou-app .yb-card h2{font-size:15px;font-weight:600;margin:0 0 10px;color:var(--yb-deep)}
+#yobou-app .yb-card h2 .step{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--yb-main);color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:8px;vertical-align:1px}
+#yobou-app .yb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 14px}
+#yobou-app label{display:block;font-size:12px;color:var(--yb-sub);margin-bottom:2px}
+#yobou-app input[type=text],#yobou-app select,#yobou-app textarea{width:100%;padding:7px 9px;border:1px solid var(--yb-line);border-radius:6px;font:inherit;background:#fff}
+#yobou-app textarea{resize:vertical}
+#yobou-app .yb-btn{display:inline-block;border:1px solid var(--yb-main);background:#fff;color:var(--yb-main);padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px;margin:2px 4px 2px 0}
+#yobou-app .yb-btn.is-primary{background:var(--yb-main);color:#fff}
+#yobou-app .yb-btn.is-small{padding:3px 9px;font-size:12px}
+#yobou-app .yb-btn.is-danger{border-color:var(--yb-warn);color:var(--yb-warn)}
+#yobou-app .yb-note{font-size:12px;color:var(--yb-sub)}
+#yobou-app .yb-warnbox{background:#FBF1DC;border:1px solid #E4C077;color:var(--yb-warn);padding:8px 12px;border-radius:6px;font-size:13px;margin:8px 0}
+#yobou-app .yb-okbox{background:var(--yb-main-l);border:1px solid #CBBFE0;padding:8px 12px;border-radius:6px;font-size:13px;margin:8px 0}
+#yobou-app .yb-ref{white-space:pre-wrap;font-size:12.5px;background:#f8f7fa;border:1px dashed var(--yb-line);border-radius:6px;padding:10px;max-height:320px;overflow:auto}
+#yobou-app .yb-box{border:1px solid var(--yb-line);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:#fcfbfd}
+#yobou-app .yb-box-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:bold;color:var(--yb-main)}
+#yobou-app .yb-cl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#yobou-app .yb-cl input{text-align:center}
+#yobou-app .yb-toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:10px}
+#yobou-app .yb-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yb-text);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+#yobou-app .yb-toast.is-show{opacity:.95}
+#yobou-app .yb-print-area{overflow-x:auto;padding-bottom:6px}
+#yobou-app .yb-persona{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;padding:10px 12px;border:1px dashed #CBBFE0;border-radius:8px;background:#FAF8FD}
+#yobou-app .yb-persona select{width:min(100%,420px)}
+#yobou-app #pvBtn{border:1px solid var(--yb-main);background:#fff;color:var(--yb-main);padding:7px 14px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+@media (max-width:700px){ #yobou-app .yb-cl{grid-template-columns:repeat(3,1fr)} }
+
+/* ===== 帳票（画面表示・印刷共通） ===== */
+#yobou-app .yb-sheet{background:#fff;border:1px solid #999;padding:12px 14px;margin-bottom:18px;font-size:10.5px;line-height:1.4;color:#000;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif}
+#yobou-app .yb-sheet.a3{min-width:1380px}
+#yobou-app .yb-sheet.a4{min-width:1000px}
+#yobou-app .yb-head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:10px;margin-bottom:4px}
+#yobou-app .yb-head .t{font-size:16px;font-weight:bold;letter-spacing:.15em;text-align:center}
+#yobou-app .yb-head .t small{font-size:11px;letter-spacing:0;font-weight:normal}
+#yobou-app .yb-head .no{border:1px solid #000;padding:1px 10px;min-width:80px}
+#yobou-app .yb-head .marks{text-align:right;line-height:1.6}
+#yobou-app .yb-mk{display:inline-block;padding:0 3px}
+#yobou-app .yb-mk.on{border:1px solid #000;border-radius:999px}
+#yobou-app table.yb-f{width:100%;border-collapse:collapse;table-layout:fixed}
+#yobou-app table.yb-f th,#yobou-app table.yb-f td{border:1px solid #000;padding:3px 5px;vertical-align:top;word-break:break-all;white-space:pre-wrap}
+#yobou-app table.yb-f th{background:#f1f1f1;font-weight:normal;text-align:center;vertical-align:middle}
+#yobou-app [contenteditable]:focus{outline:2px solid var(--yb-main);background:#fbf8ff}
+/* 計画書の本体：左(アセスメント4領域)と右(総合的課題〜支援計画)で行数が違うため、グリッドで高さをそろえる */
+#yobou-app .yb-main{display:grid;border-left:1px solid #000;border-top:1px solid #000;margin-top:6px;
+  grid-template-columns:12% 8% 10% 8% 9% 6% 7% 8% 9% 8% 6% 5% 4%}
+#yobou-app .yb-main > div{border-right:1px solid #000;border-bottom:1px solid #000;padding:3px 4px;white-space:pre-wrap;word-break:break-all;min-width:0}
+#yobou-app .yb-main > .h{background:#f1f1f1;text-align:center;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1.3}
+#yobou-app .yb-main .dom{font-weight:bold;display:block;margin-bottom:2px}
+#yobou-app .yb-main .num{font-weight:bold}
+#yobou-app .yb-under{display:grid;grid-template-columns:1fr 360px;gap:8px;margin-top:6px}
+#yobou-app .yb-cltab td,#yobou-app .yb-cltab th{text-align:center;vertical-align:middle !important}
+#yobou-app .yb-sign{border:1px solid #000;padding:6px 8px;margin-top:6px;line-height:1.8}
+#yobou-app .yb-small{font-size:9.5px}
+
+@media print{
+  #yobou-app{padding:0;max-width:none}
+  #yobou-app .yb-sheet{border:none;padding:0;margin:0;page-break-after:always;min-width:0 !important}
+  #yobou-app .yb-sheet:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="yobou-app">
+  <header class="yb-app">
+    <h1>介護予防プラン 転記アシスト</h1>
+    <span class="yb-ver">介護予防サービス・支援計画書(A3)・評価表 ／ 対応形式: yobou-plan-v1・yobou-eval-v1</span>
+  </header>
+  <details class="yb-howto">
+    <summary>はじめての方へ(使い方)</summary>
+    <div class="b">
+      <ol>
+        <li>まず「① 課題整理総括表」のタブで、認定情報から課題整理総括表を作ります(要支援の方も同じ手順です)。</li>
+        <li>本人・家族に面談して意向を確認し、意向の欄に入力します(課題整理総括表のタブと自動でそろいます)。</li>
+        <li>このタブの「① 入力」で「課題整理総括表のタブから取り込む」を押し、「AIへの依頼文をコピー」を押します。AI(介護予防プランのSkill)に貼り付けて送ると、<code>[yobou-plan-v1]</code> から始まる計画書の下書きが返ってきます。</li>
+        <li>返ってきた出力を全文コピーし、「AIの出力を貼り付け」の欄に貼り付けます。貼り付けると自動で読み込みます。</li>
+        <li>試しに使うときは、「ペルソナで試す」から要支援のペルソナ(架空の事例16〜20)を選ぶと、課題整理総括表・意向・予防プランの見本が入ります。「ペルソナの認定情報を見る」で認定情報のPDFも確認できます。</li>
+        <li>「② 計画書の編集」で内容を直し、「③ 計画書(A3)」で様式を確認して、A3横で印刷・PDF保存します。</li>
+        <li>モニタリング後は、評価表のSkillの出力(<code>[yobou-eval-v1]</code>)を「④ 評価表」に貼り付けると、評価表(A4横)になります。</li>
+      </ol>
+      <div class="yb-privacy">
+        <b>個人情報の取り扱いについて</b>
+        <ul>
+          <li>このページは、入力・貼り付けた内容をブラウザの中だけで処理し、インターネットに送ることはありません。AIに渡した内容は、そのAIのサービスに送られます。</li>
+          <li>AIに渡す情報は、<b>氏名・住所・生年月日・電話番号・被保険者番号・医療機関名などをマスキングしてから</b>渡してください。</li>
+          <li>入力内容は<b>保存されません</b>(ページを閉じる・再読み込みすると消えます)。</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="yb-tabs" role="tablist">
+    <button class="yb-tab is-active" data-yb-tab="input">① 入力</button>
+    <button class="yb-tab" data-yb-tab="edit">② 計画書の編集</button>
+    <button class="yb-tab" data-yb-tab="plan">③ 計画書(A3)</button>
+    <button class="yb-tab" data-yb-tab="eval">④ 評価表</button>
+  </div>
+
+  <!-- ========== ① 入力 ========== -->
+  <section class="yb-panel is-active" data-yb-panel="input">
+    <div class="yb-card">
+      <h2><span class="step">1</span>課題整理総括表と意向をAIへ渡す</h2>
+      <p class="yb-note">「① 課題整理総括表」のタブで作った出力と、面談で確認した本人・家族の意向を取り込み、AIへの依頼文をつけてコピーします。タブを使わない場合は、課題整理総括表の出力を下の欄に直接貼り付けてもかまいません。</p>
+      <div style="margin-bottom:8px">
+        <button class="yb-btn" id="yb-pull">課題整理総括表のタブから取り込む</button>
+        <span class="yb-note" id="yb-pull-msg"></span>
+      </div>
+      <label>本人・家族の意向(面談で確認した内容)</label>
+      <textarea id="f-wish" rows="3" placeholder="例)本人:また野菜を作って近所に配りたい/次女:一人で重い物を買いに行けなくなってきた。転んで骨折しないか心配"></textarea>
+      <label style="margin-top:8px">課題整理総括表(AIの出力)</label>
+      <textarea id="f-issue" rows="5" placeholder="[issue-summary-v1] から始まる課題整理総括表の出力"></textarea>
+      <div style="margin-top:8px">
+        <button class="yb-btn is-primary" id="yb-ask">AIへの依頼文をコピー</button>
+        <span class="yb-note">コピーした内容をAIに貼り付けて送ってください。</span>
+      </div>
+    </div>
+
+    <div class="yb-card">
+      <h2><span class="step">2</span>AIの出力を貼り付け</h2>
+      <p class="yb-note"><code>[yobou-plan-v1]</code> から始まるAIの出力を、1行目から全文貼り付けてください。貼り付けると自動で読み込みます。</p>
+      <textarea id="yb-paste" rows="8" placeholder="[yobou-plan-v1] から始まるAIの出力を、ここに貼り付けてください"></textarea>
+      <div style="margin-top:8px">
+        <button class="yb-btn is-primary" id="yb-parse">読み込む</button>
+        <button class="yb-btn is-danger" id="btnClear">入力をすべて消す</button>
+      </div>
+      <div class="yb-persona" id="personaRow">
+        <span class="yb-note">ペルソナで試す:</span>
+        <select id="yb-persona" aria-label="要支援のペルソナ(架空の事例)を選んで入力"><option value="">要支援のペルソナを入力</option></select>
+      </div>
+      <div id="yb-parse-msg"></div>
+    </div>
+
+    <div class="yb-card">
+      <h2><span class="step">3</span>基本情報(様式の上の欄)</h2>
+      <div class="yb-grid">
+        <div><label>利用者名(保存されません)</label><input type="text" id="f-name" placeholder="例)山下 キヨ子"></div>
+        <div><label>NO.</label><input type="text" id="f-no"></div>
+        <div><label>要支援状態区分</label><select id="f-level"><option value="">選択</option><option>要支援1</option><option>要支援2</option><option>事業対象者</option></select></div>
+        <div><label>認定年月日</label><input type="text" id="f-nintei" placeholder="例)令和8年10月6日"></div>
+        <div><label>認定の有効期間</label><input type="text" id="f-kikan" placeholder="例)令和8年9月8日〜令和9年3月31日"></div>
+        <div><label>作成区分</label><select id="f-kubun"><option>初回</option><option>紹介</option><option>継続</option></select></div>
+        <div><label>認定状況</label><select id="f-ninteijo"><option>認定済</option><option>申請中</option></select></div>
+        <div><label>計画の区分</label><select id="f-jigyo"><option value="">要確認</option><option>介護予防支援</option><option>介護予防ケアマネジメント</option></select></div>
+        <div><label>計画作成者氏名</label><input type="text" id="f-author"></div>
+        <div><label>担当地域包括支援センター</label><input type="text" id="f-center"></div>
+        <div><label>委託の場合:計画作成事業者・事業所名及び所在地(連絡先)</label><input type="text" id="f-itaku" placeholder="直接作成の場合は空欄"></div>
+        <div><label>計画作成(変更)日</label><input type="text" id="f-date" placeholder="例)令和8年10月20日"></div>
+        <div><label>初回作成日</label><input type="text" id="f-first" placeholder="例)令和8年10月20日"></div>
+      </div>
+      <p class="yb-note">「計画の区分」で「介護予防ケアマネジメント」を選ぶと、様式の「地域支援事業」に〇が付きます。</p>
+    </div>
+
+    <div class="yb-card">
+      <h2>要確認リスト(AI出力より・帳票には載りません)</h2>
+      <div class="yb-ref" id="yb-ref-kakunin">(読み込むと表示されます)</div>
+    </div>
+  </section>
+
+  <!-- ========== ② 計画書の編集 ========== -->
+  <section class="yb-panel" data-yb-panel="edit">
+    <div class="yb-card">
+      <h2>目標とする生活</h2>
+      <div class="yb-grid">
+        <div><label>1日</label><textarea rows="2" id="e-life1"></textarea></div>
+        <div><label>1年</label><textarea rows="2" id="e-life2"></textarea></div>
+      </div>
+    </div>
+    <div class="yb-card">
+      <h2>アセスメント領域(4領域)</h2>
+      <div id="yb-domains"></div>
+    </div>
+    <div class="yb-card">
+      <h2>総合的課題と支援計画</h2>
+      <p class="yb-note">番号が総合的課題の優先順位になります。「↑上へ」で並べ替えられます。</p>
+      <div id="yb-kadai"></div>
+      <button class="yb-btn" id="yb-kadai-add">＋ 課題を追加</button>
+    </div>
+    <div class="yb-card">
+      <h2>そのほかの欄</h2>
+      <label>健康状態について(主治医意見書・健診結果・観察結果等を踏まえた留意点)</label>
+      <textarea rows="3" id="e-health"></textarea>
+      <label style="margin-top:8px">【本来行うべき支援が実施できない場合】妥当な支援の実施に向けた方針</label>
+      <textarea rows="2" id="e-nosupport"></textarea>
+      <label style="margin-top:8px">総合的な方針:生活不活発病の改善・予防のポイント</label>
+      <textarea rows="4" id="e-houshin"></textarea>
+      <label style="margin-top:8px">基本チェックリスト(該当した質問項目数。未実施なら空欄)</label>
+      <div class="yb-cl" id="yb-cl"></div>
+    </div>
+  </section>
+
+  <!-- ========== ③ 計画書(A3) ========== -->
+  <section class="yb-panel" data-yb-panel="plan">
+    <div class="yb-toolbar">
+      <button class="yb-btn is-primary" id="yb-build">入力内容から計画書を作り直す</button>
+      <button class="yb-btn" id="yb-print-plan">A3横で印刷・PDF保存</button>
+      <button class="yb-btn" id="yb-copy-plan">計画書をテキストでコピー</button>
+    </div>
+    <div id="yb-check"></div>
+    <p class="yb-note">マス目はクリックして直接書き換えられます(「作り直す」を押すと入力内容から作り直されます)。印刷の画面で「送信先:PDFに保存」を選ぶとPDFになります。用紙サイズがA3にならない場合は、印刷の画面で「用紙サイズ:A3」「レイアウト:横」を選んでください。</p>
+    <div class="yb-print-area" id="yb-plan-area"></div>
+  </section>
+
+  <!-- ========== ④ 評価表 ========== -->
+  <section class="yb-panel" data-yb-panel="eval">
+    <div class="yb-card">
+      <h2>評価表の下書きを貼り付け(任意)</h2>
+      <p class="yb-note">評価表のSkillの出力(<code>[yobou-eval-v1]</code> から始まるもの)を貼り付けると、評価表に入ります。貼り付けない場合は、計画書の目標と期間が入った空欄の評価表になります。</p>
+      <textarea id="yb-eval-paste" rows="5" placeholder="[yobou-eval-v1] から始まるAIの出力(任意)"></textarea>
+      <div style="margin-top:8px">
+        <button class="yb-btn is-primary" id="yb-eval-parse">読み込む</button>
+        <button class="yb-btn" id="yb-eval-reset">計画書の目標から作り直す</button>
+      </div>
+      <div id="yb-eval-msg"></div>
+      <div class="yb-grid" style="margin-top:8px">
+        <div><label>評価日</label><input type="text" id="f-evaldate" placeholder="例)令和9年3月20日"></div>
+      </div>
+    </div>
+    <div class="yb-toolbar">
+      <button class="yb-btn" id="yb-print-eval">A4横で印刷・PDF保存</button>
+    </div>
+    <div class="yb-print-area" id="yb-eval-area"></div>
+  </section>
+
+  <footer class="yb-foot">
+    介護予防プラン 転記アシスト v1.0(AI貼り付け版) ｜ sonosann Web&amp;AIサポート<br>
+    AIは情報、動くのは人。下書きの確定・本人家族への説明と同意は、必ず担当職員ご自身が行ってください。
+  </footer>
+  <div class="yb-toast" id="yb-toast"></div>
+</div>
+
+<script src="samples.js?v=20261129"></script>
+<script src="personas.js?v=20261129"></script>
+<script>
+(function(){
+  'use strict';
+  var root=document.getElementById('yobou-app');
+  var $=function(s){ return root.querySelector(s); };
+  var $$=function(s){ return Array.prototype.slice.call(root.querySelectorAll(s)); };
+
+  var DOMAINS=[
+    {key:'undou', name:'運動・移動について'},
+    {key:'nichijo', name:'日常生活(家庭生活)について'},
+    {key:'shakai', name:'社会参加、対人関係・コミュニケーションについて'},
+    {key:'kenko', name:'健康管理について'}
+  ];
+  var CL=[['undou','運動不足',5],['eiyou','栄養改善',2],['koukuu','口腔内ケア',3],['tojikomori','閉じこもり予防',2],['monowasure','物忘れ予防',3],['utsu','うつ予防',5]];
+  var KADAI_KEYS=[
+    ['sogo','総合的課題'],['propGoal','提案(目標)'],['propPlan','提案(具体策)'],['ikou','具体策についての意向'],['goal','目標'],
+    ['point','支援のポイント'],['self','セルフケア・家族・インフォーマル'],['svc','介護保険・地域支援事業'],['kind','サービス種別'],['office','事業所'],['period','期間']
+  ];
+  var KADAI_LABEL={sogo:'総合的課題',propGoal:'課題に対する目標と具体策の提案:目標',propPlan:'課題に対する目標と具体策の提案:具体策',ikou:'具体策についての意向(本人・家族)',goal:'目標(合意したもの)',
+    point:'目標についての支援のポイント',self:'本人等のセルフケアや家族の支援、インフォーマルサービス',svc:'介護保険サービス又は地域支援事業',kind:'サービス種別',office:'事業所',period:'期間'};
+
+  function emptyDomains(){ return DOMAINS.map(function(d){ return {key:d.key,now:'',wish:'',issue:'',has:''}; }); }
+  function emptyKadai(){ var o={}; KADAI_KEYS.forEach(function(k){o[k[0]]='';}); return o; }
+  var state={domains:emptyDomains(), kadai:[], cl:{}, kakunin:'', evals:null, evalHoushin:'', evalCenter:'', evalReason:''};
+
+  /* ---------- 共通 ---------- */
+  function toast(msg){ var t=$('#yb-toast'); t.textContent=msg; t.classList.add('is-show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('is-show');},2400); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function val(id){ var el=$('#'+id); return el?el.value:''; }
+  function setVal(id,v){ var el=$('#'+id); if(el) el.value=v==null?'':v; }
+  function copyText(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ return navigator.clipboard.writeText(t).catch(function(){ return fallbackCopy(t); }); }
+    return fallbackCopy(t);
+  }
+  function fallbackCopy(t){
+    return new Promise(function(res,rej){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy')?res():rej(); }catch(e){rej(e);} document.body.removeChild(ta); });
+  }
+
+  /* ---------- タブ ---------- */
+  $$('.yb-tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      collectEdit();
+      var k=b.getAttribute('data-yb-tab');
+      $$('.yb-tab').forEach(function(x){x.classList.toggle('is-active',x===b);});
+      $$('.yb-panel').forEach(function(p){p.classList.toggle('is-active',p.getAttribute('data-yb-panel')===k);});
+      if(k==='edit') renderEdit();
+      if(k==='plan') buildPlan();
+      if(k==='eval') buildEval();
+    });
+  });
+  function gotoTab(k){ var b=root.querySelector('.yb-tab[data-yb-tab="'+k+'"]'); if(b) b.click(); }
+
+  /* ---------- 貼り付けの解析 ---------- */
+  function norm(s){
+    return String(s||'').replace(/\r\n?/g,'\n').replace(/^[ \t]*```[^\n]*$/gm,'').replace(/\*\*/g,'')
+      .replace(/（/g,'(').replace(/）/g,')').replace(/[ 　\t]+$/gm,'');
+  }
+  function keyNorm(k){ return k.replace(/[\s　]/g,'').replace(/（/g,'(').replace(/）/g,')').replace(/[・･]/g,'・'); }
+  /* ブロック内の「キー:値」を読む。次のキーが出るまでの行は前の値の続きとして扱う */
+  function readFields(body, keys){
+    var out={}, cur=null;
+    var map={}; keys.forEach(function(k){ map[keyNorm(k[1])]=k[0]; });
+    body.split('\n').forEach(function(line){
+      var m=line.match(/^\s*([^:：\n]{1,30}?)\s*[:：]\s*(.*)$/);
+      if(m && map[keyNorm(m[1])]!==undefined){ cur=map[keyNorm(m[1])]; out[cur]=m[2].trim(); return; }
+      if(cur!==null){ var t=line.trim(); if(t) out[cur]=(out[cur]?out[cur]+'\n':'')+t; }
+    });
+    return out;
+  }
+  /* 【見出し】ブロック、▼ブロックに分ける */
+  function blocks(t){
+    var res=[], re=/^[ \t　]*(【[^】]+】|▼[^\n]*)[ \t　]*(.*)$/gm, m, idx=[];   // 見出しの後ろの空行をまたいで次の見出しを読まないよう、改行は含めない
+    while((m=re.exec(t))){ idx.push({i:m.index, end:re.lastIndex, head:m[1].trim(), rest:m[2]}); }
+    idx.forEach(function(b,n){
+      var stop = n+1<idx.length? idx[n+1].i : t.length;
+      var body=(b.rest?b.rest+'\n':'')+t.slice(b.end, stop);
+      body=body.replace(/\n\s*[―ー─━]{8,}[\s\S]*$/,'');      // 区切り線から後ろは次のブロックではないので切る
+      res.push({head:b.head, body:body.replace(/^\n+|\s+$/g,'')});
+    });
+    return res;
+  }
+  function bodyAfterTag(raw, tag){
+    var t=norm(raw); var i=t.indexOf(tag);
+    return i<0? null : t.slice(i+tag.length);
+  }
+  function parsePlan(raw){
+    var t=bodyAfterTag(raw,'[yobou-plan-v1]'); var found=t!==null; if(!found) t=norm(raw);
+    var r={found:found, domains:emptyDomains(), kadai:[], cl:{}, basic:{}};
+    /* 要確認リスト(区切り線の後ろにあるので、先に取り出す) */
+    var km=t.match(/【要確認リスト】([\s\S]*?)(?=\n\s*[―ー─━]{8,}|$)/); r.kakunin=km?km[1].trim():'';
+    blocks(t).forEach(function(b){
+      var h=keyNorm(b.head);
+      if(/基本情報/.test(h)){ r.basic=readFields(b.body,[['level','要支援区分'],['kikan','認定の有効期間'],['jigyo','計画の区分'],['nintei','認定年月日']]); }
+      else if(/目標とする生活/.test(h)){ var f=readFields(b.body,[['d','1日'],['y','1年']]); r.life1=f.d||''; r.life2=f.y||''; }
+      else if(/健康状態/.test(h)){ r.health=b.body; }
+      else if(/本来行うべき支援/.test(h)){ r.nosupport=b.body; }
+      else if(/総合的な方針/.test(h)){ r.houshin=b.body; }
+      else if(/基本チェックリスト/.test(h)){
+        var f2=readFields(b.body, CL.map(function(c){return [c[0],c[1]];}));
+        CL.forEach(function(c){ var v=(f2[c[0]]||'').match(/^\s*([0-9０-９]+)/); r.cl[c[0]]= v? String(+v[1].replace(/[０-９]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-0xFEE0);})) : ''; });
+      }
+      else if(/^▼領域/.test(h)){
+        var di=DOMAINS.findIndex(function(d){ var nm=keyNorm(d.name).replace(/について$/,''); return h.indexOf(nm.slice(0,4))>-1; });
+        if(di<0) return;
+        var f3=readFields(b.body,[['now','現在の状況'],['wish','意欲・意向'],['wish','本人・家族の意欲・意向'],['issue','課題(背景・原因)'],['issue','領域における課題(背景・原因)'],['has','課題の有無']]);
+        r.domains[di]={key:DOMAINS[di].key, now:f3.now||'', wish:f3.wish||'', issue:f3.issue||'', has:/有/.test(f3.has||'')?'有':(/無/.test(f3.has||'')?'無':'')};
+      }
+      else if(/^▼課題/.test(h)){
+        var f4=readFields(b.body, KADAI_KEYS.concat([['propGoal','提案目標'],['propPlan','提案具体策'],['self','本人等のセルフケアや家族の支援、インフォーマルサービス'],['svc','介護保険サービス又は地域支援事業'],['point','目標についての支援のポイント']]));
+        var k=emptyKadai(); Object.keys(f4).forEach(function(x){ k[x]=f4[x]; });
+        r.kadai.push(k);
+      }
+    });
+    return r;
+  }
+  function parseEval(raw){
+    var t=bodyAfterTag(raw,'[yobou-eval-v1]'); var found=t!==null; if(!found) t=norm(raw);
+    var r={found:found, evals:[], houshin:'', center:'', reason:'', date:''};
+    blocks(t).forEach(function(b){
+      var h=keyNorm(b.head);
+      if(/評価日/.test(h)) r.date=b.body.split('\n')[0].trim();
+      else if(/総合的な方針/.test(h)) r.houshin=b.body;
+      else if(/地域包括支援センター/.test(h)){ var f=readFields(b.body,[['judge','判定(案)'],['judge','判定'],['reason','根拠']]); r.center=f.judge||''; r.reason=f.reason||''; }
+      else if(/^▼目標/.test(h)){
+        r.evals.push(readFields(b.body,[['goal','目標'],['period','評価期間'],['status','目標達成状況'],['result','達成/未達成'],['result','目標達成/未達成'],['self','本人・家族の意見'],['author','計画作成者の評価'],['next','今後の方針']]));
+      }
+    });
+    return r;
+  }
+
+  /* 個人情報らしき記載の検出(他のタブと同じルール。操作は止めず注意だけ出す) */
+  var PII_RULES=[
+    {kind:'電話番号', re:/(?<![0-9０-９])(?:0[0-9０-９]{1,4}[-－ー‐(（)）\s]{1,2}[0-9０-９]{1,4}[-－ー‐)）\s]{1,2}[0-9０-９]{3,4}|0[0-9０-９]{9,10})(?![0-9０-９])/g},
+    {kind:'郵便番号', re:/(?:〒\s*)?(?<![0-9０-９])[0-9０-９]{3}[-－ー‐][0-9０-９]{4}(?![0-9０-９])/g},
+    {kind:'生年月日', re:/(?:明治|大正|昭和)\s*[0-9０-９元]{1,2}年\s*[0-9０-９]{1,2}月\s*[0-9０-９]{1,2}日(?:生まれ|生)?/g},
+    {kind:'番号(被保険者番号など)', re:/(?<![0-9０-９])[0-9０-９]{10,12}(?![0-9０-９])/g}
+  ];
+  function checkPrivacy(t){
+    var kinds=[];
+    PII_RULES.forEach(function(r){ r.re.lastIndex=0; var m=r.re.exec(t); if(m && kinds.indexOf(r.kind)<0) kinds.push(r.kind); });
+    return kinds;
+  }
+  function wrongTool(t){
+    if(t.indexOf('[careplan-v1]')>-1) return '居宅のケアプラン([careplan-v1])の出力';
+    if(t.indexOf('[issue-summary-v1]')>-1) return '課題整理総括表([issue-summary-v1])の出力';
+    if(t.indexOf('[yobou-eval-v1]')>-1) return '評価表([yobou-eval-v1])の出力';
+    return '';
+  }
+  $('#yb-parse').addEventListener('click',function(){
+    var raw=val('yb-paste'), box=$('#yb-parse-msg');
+    if(!raw.trim()){ box.innerHTML='<div class="yb-warnbox">貼り付け欄が空です。</div>'; return; }
+    if(raw.indexOf('[yobou-plan-v1]')<0){
+      var wt=wrongTool(raw);
+      if(wt){
+        if(raw.indexOf('[yobou-eval-v1]')>-1){ setVal('yb-eval-paste',raw); setVal('yb-paste',''); gotoTab('eval'); $('#yb-eval-parse').click(); toast('評価表の出力だったため「④ 評価表」に読み込みました'); return; }
+        box.innerHTML='<div class="yb-warnbox">貼り付けた内容は'+wt+'です。対応するタブに貼り付けてください。予防プランは、介護予防プランのSkillの出力([yobou-plan-v1])を貼り付けます。</div>'; return;
+      }
+    }
+    var r=parsePlan(raw);
+    state.domains=r.domains; state.kadai=r.kadai; state.cl=r.cl; state.kakunin=r.kakunin;
+    setVal('e-life1',r.life1||''); setVal('e-life2',r.life2||'');
+    setVal('e-health',r.health||''); setVal('e-nosupport',r.nosupport||''); setVal('e-houshin',r.houshin||'');
+    if(r.basic.level){ var lv=(r.basic.level.match(/要支援[12１２]|事業対象者/)||[''])[0].replace('１','1').replace('２','2'); if(lv) setVal('f-level',lv); }
+    if(r.basic.kikan && !val('f-kikan')) setVal('f-kikan',r.basic.kikan);
+    if(r.basic.nintei && !val('f-nintei')) setVal('f-nintei',r.basic.nintei);
+    if(r.basic.jigyo){ if(/ケアマネジメント/.test(r.basic.jigyo)) setVal('f-jigyo','介護予防ケアマネジメント'); else if(/介護予防支援/.test(r.basic.jigyo)) setVal('f-jigyo','介護予防支援'); }
+    $('#yb-ref-kakunin').textContent=r.kakunin||'(見つかりませんでした)';
+    state.evals=null;
+    renderEdit();
+    var dn=r.domains.filter(function(d){return d.now||d.issue;}).length;
+    var warn=checkPrivacy(raw);
+    /* 途中で切れた貼り付けの検出:タグはあるのに、末尾の要確認リストも結びの一文もない */
+    var cut = r.found && !/【要確認リスト】/.test(raw) && !/確定してください|下書きです/.test(raw);
+    box.innerHTML='<div class="yb-okbox">読み込みました:アセスメント領域 '+dn+'/4、総合的課題 '+r.kadai.length+'件。「② 計画書の編集」で確認し、「③ 計画書(A3)」で様式を確認できます。</div>'+
+      (r.found?'':'<div class="yb-warnbox">注意:バージョンタグ [yobou-plan-v1] が見つかりません。Skillの出力を1行目から全文貼り付けてください。</div>')+
+      (warn.length?'<div class="yb-warnbox">個人情報が含まれている可能性があります('+warn.join('、')+')。マスキングを確認してください。※誤検出のこともあります。</div>':'')+
+      (cut?'<div class="yb-warnbox">貼り付けた内容が途中で切れているようです(最後の「要確認リスト」や結びの一文が見つかりません)。AIの出力のコピーボタンで全文をコピーし直して、もう一度貼り付けてください。</div>':'')+
+      (r.kadai.length||cut?'':'<div class="yb-warnbox">総合的課題(▼課題)が見つかりませんでした。Skillの出力形式を確認してください。</div>');
+  });
+  $('#yb-paste').addEventListener('paste',function(){ setTimeout(function(){ $('#yb-parse').click(); },0); });
+
+  $('#btnClear').addEventListener('click',function(){
+    if(!confirm('入力内容をすべて消します。よろしいですか？')) return;
+    ['yb-paste','yb-eval-paste','f-name','f-no','f-nintei','f-kikan','f-author','f-center','f-itaku','f-date','f-first','f-wish','f-issue','f-evaldate',
+     'e-life1','e-life2','e-health','e-nosupport','e-houshin'].forEach(function(id){setVal(id,'');});
+    setVal('f-level',''); setVal('f-jigyo','');
+    state={domains:emptyDomains(), kadai:[], cl:{}, kakunin:'', evals:null, evalHoushin:'', evalCenter:'', evalReason:''};
+    renderEdit(); $('#yb-ref-kakunin').textContent='(読み込むと表示されます)'; $('#yb-parse-msg').innerHTML=''; $('#yb-eval-msg').innerHTML='';
+    $('#yb-plan-area').innerHTML=''; $('#yb-eval-area').innerHTML=''; toast('入力を消しました');
+  });
+
+  /* ---------- AIへの依頼文 ---------- */
+  $('#yb-ask').addEventListener('click',function(){
+    var issue=val('f-issue').trim(), wish=val('f-wish').trim();
+    if(!issue){ toast('課題整理総括表の出力がありません(取り込むか、貼り付けてください)'); return; }
+    var t='以下の課題整理総括表と本人・家族の意向をもとに、介護予防サービス・支援計画書の下書きを、[yobou-plan-v1]の形式で作成してください。\n'+
+      (val('f-level')&&val('f-level')!=='事業対象者'?'要支援状態区分:'+val('f-level')+'\n':'')+
+      (val('f-kikan')?'認定の有効期間:'+val('f-kikan')+'\n':'')+
+      '\n【本人・家族の意向】\n'+(wish||'(未確認)')+'\n\n【課題整理総括表】\n'+issue;
+    copyText(t).then(function(){ toast('コピーしました。AIに貼り付けて送ってください'); },function(){ toast('コピーできませんでした'); });
+  });
+  $('#yb-pull').addEventListener('click',function(){
+    if(window.parent===window){ $('#yb-pull-msg').textContent='単体で開いているため取り込めません。課題整理総括表の出力を下の欄に貼り付けてください。'; return; }
+    $('#yb-pull-msg').textContent='取り込み中…';
+    window.parent.postMessage({cmTool:'yobou', type:'request-issue'},'*');
+    clearTimeout(pullTimer); pullTimer=setTimeout(function(){ $('#yb-pull-msg').textContent='課題整理総括表のタブから応答がありませんでした。出力を下の欄に貼り付けてください。'; },1500);
+  });
+  var pullTimer=null;
+
+  /* ---------- ② 編集 ---------- */
+  function renderEdit(){
+    $('#yb-domains').innerHTML=DOMAINS.map(function(d,i){
+      var o=state.domains[i];
+      return '<div class="yb-box" data-dom="'+i+'"><div class="yb-box-head"><span>'+esc(d.name)+'</span>'+
+        '<span style="font-weight:normal;font-size:13px">課題:<select data-dk="has" style="width:auto;padding:2px 6px"><option value="">－</option><option'+(o.has==='有'?' selected':'')+'>有</option><option'+(o.has==='無'?' selected':'')+'>無</option></select></span></div>'+
+        '<div class="yb-grid"><div><label>現在の状況</label><textarea rows="4" data-dk="now">'+esc(o.now)+'</textarea></div>'+
+        '<div><label>本人・家族の意欲・意向</label><textarea rows="4" data-dk="wish">'+esc(o.wish)+'</textarea></div>'+
+        '<div><label>領域における課題(背景・原因)</label><textarea rows="4" data-dk="issue">'+esc(o.issue)+'</textarea></div></div></div>';
+    }).join('');
+    var box=$('#yb-kadai');
+    if(!state.kadai.length){ box.innerHTML='<div class="yb-note" style="margin-bottom:8px">まだ課題がありません。「① 入力」でAIの出力を読み込むか、「＋ 課題を追加」から入力してください。</div>'; }
+    else box.innerHTML=state.kadai.map(function(k,i){
+      return '<div class="yb-box" data-kadai="'+i+'"><div class="yb-box-head"><span>課題 '+(i+1)+'</span><span>'+
+        (i>0?'<button class="yb-btn is-small" data-k-up="'+i+'">↑上へ</button>':'')+
+        '<button class="yb-btn is-small is-danger" data-k-del="'+i+'">この課題を削除</button></span></div>'+
+        '<div class="yb-grid">'+KADAI_KEYS.map(function(kk){
+          var small=['kind','office','period'].indexOf(kk[0])>-1;
+          return '<div'+(kk[0]==='sogo'?' style="grid-column:1/-1"':'')+'><label>'+esc(KADAI_LABEL[kk[0]])+'</label>'+
+            (small?'<input type="text" data-kk="'+kk[0]+'" value="'+esc(k[kk[0]])+'">':'<textarea rows="3" data-kk="'+kk[0]+'">'+esc(k[kk[0]])+'</textarea>')+'</div>';
+        }).join('')+'</div></div>';
+    }).join('');
+    $('#yb-cl').innerHTML=CL.map(function(c){ return '<div><label>'+c[1]+'(/'+c[2]+')</label><input type="text" data-cl="'+c[0]+'" value="'+esc(state.cl[c[0]]||'')+'" placeholder="－"></div>'; }).join('');
+  }
+  function collectEdit(){
+    var doms=$$('#yb-domains [data-dom]');
+    if(doms.length) doms.forEach(function(el){ var i=+el.getAttribute('data-dom');
+      Array.prototype.forEach.call(el.querySelectorAll('[data-dk]'),function(f){ state.domains[i][f.getAttribute('data-dk')]=f.value; }); });
+    var ks=$$('#yb-kadai [data-kadai]');
+    if(ks.length) state.kadai=ks.map(function(el){ var o=emptyKadai(); Array.prototype.forEach.call(el.querySelectorAll('[data-kk]'),function(f){ o[f.getAttribute('data-kk')]=f.value; }); return o; });
+    $$('#yb-cl [data-cl]').forEach(function(f){ state.cl[f.getAttribute('data-cl')]=f.value.trim(); });
+  }
+  $('#yb-kadai').addEventListener('click',function(e){
+    var t=e.target, a;
+    if((a=t.getAttribute('data-k-del'))!==null){ if(!confirm('この課題を削除しますか？'))return; collectEdit(); state.kadai.splice(+a,1); renderEdit(); }
+    else if((a=t.getAttribute('data-k-up'))!==null){ collectEdit(); var i=+a, x=state.kadai[i]; state.kadai[i]=state.kadai[i-1]; state.kadai[i-1]=x; renderEdit(); }
+  });
+  $('#yb-kadai-add').addEventListener('click',function(){ collectEdit(); state.kadai.push(emptyKadai()); renderEdit(); });
+
+  /* ---------- ③ 計画書(A3) ---------- */
+  function ce(text,cls,style){ return '<div contenteditable="true"'+(cls?' class="'+cls+'"':'')+(style?' style="'+style+'"':'')+'>'+esc(text)+'</div>'; }
+  function mk(opts,sel){ return opts.map(function(o){ return '<span class="yb-mk'+(o===sel?' on':'')+'">'+esc(o)+'</span>'; }).join('・'); }
+  function lcm(a,b){ var g=function(x,y){return y?g(y,x%y):x;}; return a*b/g(a,b); }
+  function proposal(k){
+    var s=[]; if(k.propGoal) s.push('(目標)'+k.propGoal); if(k.propPlan) s.push('(具体策)'+k.propPlan); return s.join('\n');
+  }
+  function sheetPlan(){
+    var n=Math.max(state.kadai.length,1), R=lcm(4,n), bodyStart=3;
+    var K=state.kadai.length?state.kadai:[emptyKadai()];
+    var itaku=val('f-itaku'), jigyo=val('f-jigyo');
+    var h='<div class="yb-sheet a3" data-sheet="plan">'+
+      '<div class="yb-head"><div><span class="no">NO.　'+esc(val('f-no'))+'</span></div>'+
+        '<div class="t">介護予防サービス・支援計画書<br><small>(ケアマネジメント結果等記録表)</small></div>'+
+        '<div class="marks">'+mk(['初回','紹介','継続'],val('f-kubun'))+'　　'+mk(['認定済','申請中'],val('f-ninteijo'))+'　　'+mk(['要支援1','要支援2','事業対象者'],val('f-level'))+'</div></div>'+
+      '<table class="yb-f"><colgroup><col style="width:7%"><col style="width:17%"><col style="width:7%"><col style="width:11%"><col style="width:8%"><col style="width:17%"><col style="width:8%"><col style="width:12%"><col style="width:6%"><col style="width:7%"></colgroup>'+
+        '<tr><th>利用者名</th><td contenteditable="true">'+esc(val('f-name'))+(val('f-name')?'　様':'')+'</td>'+
+        '<th>認定年月日</th><td contenteditable="true">'+esc(val('f-nintei'))+'</td>'+
+        '<th>認定の有効期間</th><td contenteditable="true">'+esc(val('f-kikan'))+'</td>'+
+        '<th>計画作成者氏名</th><td contenteditable="true">'+esc(val('f-author'))+'</td>'+
+        '<th>地域支援事業</th><td style="text-align:center">'+(jigyo==='介護予防ケアマネジメント'?'〇':'')+'</td></tr>'+
+        '<tr><th>委託の場合:<br>計画作成事業者・事業所名及び所在地(連絡先)</th><td colspan="3" contenteditable="true">'+esc(itaku)+'</td>'+
+        '<th>担当地域包括<br>支援センター</th><td contenteditable="true">'+esc(val('f-center'))+'</td>'+
+        '<th>計画作成<br>(変更)日</th><td colspan="3" contenteditable="true">'+esc(val('f-date'))+(val('f-first')?'　(初回作成日 '+esc(val('f-first'))+')':'')+'</td></tr>'+
+      '</table>'+
+      '<table class="yb-f" style="margin-top:6px"><colgroup><col style="width:9%"><col style="width:4%"><col style="width:41%"><col style="width:4%"><col style="width:42%"></colgroup>'+
+        '<tr><th rowspan="1">目標とする生活</th><th>1日</th><td contenteditable="true" style="height:38px">'+esc(val('e-life1'))+'</td><th>1年</th><td contenteditable="true">'+esc(val('e-life2'))+'</td></tr></table>';
+    /* 本体のグリッド */
+    var g='<div class="yb-main" style="grid-template-rows:auto auto repeat('+R+',minmax('+Math.round(420/R)+'px,auto))">';
+    var H1=[['アセスメント領域と現在の状況',1],['本人・家族の意欲・意向',2],['領域における課題(背景・原因)',3],['総合的課題',4],['課題に対する目標と具体策の提案',5],['具体策についての意向 本人・家族',6],['目標',7]];
+    H1.forEach(function(x){ g+='<div class="h" style="grid-column:'+x[1]+';grid-row:1 / span 2">'+esc(x[0])+'</div>'; });
+    g+='<div class="h" style="grid-column:8 / span 6;grid-row:1">支援計画</div>';
+    ['目標についての支援のポイント','本人等のセルフケアや家族の支援、インフォーマルサービス','介護保険サービス又は地域支援事業','サービス種別','事業所','期間'].forEach(function(x,i){
+      g+='<div class="h" style="grid-column:'+(8+i)+';grid-row:2">'+esc(x)+'</div>'; });
+    var dspan=R/4;
+    DOMAINS.forEach(function(d,i){
+      var o=state.domains[i], row=bodyStart+i*dspan, gr='grid-row:'+row+' / span '+dspan;
+      g+='<div contenteditable="true" style="grid-column:1;'+gr+'"><span class="dom">'+esc(d.name)+'</span>'+esc(o.now)+'</div>';
+      g+=ce(o.wish,'', 'grid-column:2;'+gr);
+      g+='<div contenteditable="true" style="grid-column:3;'+gr+'">'+(o.has==='有'?'■':'□')+'有　'+(o.has==='無'?'■':'□')+'無\n'+esc(o.issue)+'</div>';
+    });
+    var kspan=R/n;
+    K.forEach(function(k,i){
+      var row=bodyStart+i*kspan, gr='grid-row:'+row+' / span '+kspan, num=state.kadai.length?(i+1)+'. ':'';
+      g+='<div contenteditable="true" style="grid-column:4;'+gr+'"><span class="num">'+num+'</span>'+esc(k.sogo)+'</div>';
+      g+='<div contenteditable="true" style="grid-column:5;'+gr+'"><span class="num">'+num+'</span>'+esc(proposal(k))+'</div>';
+      g+='<div contenteditable="true" style="grid-column:6;'+gr+'"><span class="num">'+num+'</span>'+esc(k.ikou)+'</div>';
+      g+='<div contenteditable="true" style="grid-column:7;'+gr+'"><span class="num">'+num+'</span>'+esc(k.goal)+'</div>';
+      ['point','self','svc','kind','office','period'].forEach(function(f,j){ g+=ce(k[f],'', 'grid-column:'+(8+j)+';'+gr); });
+    });
+    g+='</div>';
+    h+=g;
+    /* 下段 */
+    var cltab='<table class="yb-f yb-cltab"><tr><th colspan="6" class="yb-small">基本チェックリストの(該当した質問項目数)/(質問項目数)を記入してください。<br>地域支援事業の場合は必要な事業プログラムの枠内の数字に〇印をつけてください。</th></tr>'+
+      '<tr>'+CL.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'</tr>'+
+      '<tr>'+CL.map(function(c){return '<td contenteditable="true" style="height:30px">'+esc(state.cl[c[0]]||'')+' / '+c[2]+'</td>';}).join('')+'</tr></table>';
+    h+='<div class="yb-under"><div>'+
+        '<table class="yb-f"><colgroup><col style="width:16%"><col></colgroup>'+
+        '<tr><th>健康状態について<br><span class="yb-small">□主治医意見書、健診結果、観察結果等を踏まえた留意点</span></th><td contenteditable="true" style="height:56px">'+esc(val('e-health'))+'</td></tr>'+
+        '<tr><th>【本来行うべき支援が実施できない場合】<br>妥当な支援の実施に向けた方針</th><td contenteditable="true" style="height:40px">'+esc(val('e-nosupport'))+'</td></tr>'+
+        '<tr><th>総合的な方針:<br>生活不活発病の<br>改善・予防のポイント</th><td contenteditable="true" style="height:64px">'+esc(val('e-houshin'))+'</td></tr></table>'+
+      '</div><div>'+cltab+
+        '<table class="yb-f" style="margin-top:6px"><tr><th style="width:30%">地域包括支援<br>センター</th><td style="height:46px">【意見】<br><br>【確認印】</td></tr></table>'+
+        '<div class="yb-sign">計画に関する同意<br>上記計画について、同意いたします。<br>　　　　年　　月　　日　　氏名　　　　　　　　　　　　印</div>'+
+      '</div></div></div>';
+    return h;
+  }
+  function buildPlan(){
+    collectEdit();
+    $('#yb-plan-area').innerHTML=sheetPlan();
+    var msgs=[];
+    if(!state.kadai.length) msgs.push('総合的課題がまだありません(「① 入力」でAIの出力を読み込んでください)。');
+    if(!val('f-level')) msgs.push('要支援状態区分が選ばれていません(「① 入力」の基本情報)。');
+    if(!val('f-jigyo')) msgs.push('計画の区分(介護予防支援／介護予防ケアマネジメント)が未選択です。');
+    var noIkou=state.kadai.filter(function(k){return !String(k.ikou||'').trim();}).length;
+    if(state.kadai.length && noIkou) msgs.push('「具体策についての意向」が空欄の課題が '+noIkou+' 件あります(面談で確認して入力してください)。');
+    var noGoal=state.kadai.filter(function(k){return !String(k.goal||'').trim();}).length;
+    if(state.kadai.length && noGoal) msgs.push('合意した「目標」が空欄の課題が '+noGoal+' 件あります。');
+    var noOffice=state.kadai.filter(function(k){return String(k.kind||'').trim() && !String(k.office||'').trim();}).length;
+    if(noOffice) msgs.push('サービス種別はあるが事業所が空欄の課題が '+noOffice+' 件あります。');
+    $('#yb-check').innerHTML=msgs.length?'<div class="yb-warnbox">'+msgs.map(esc).join('<br>')+'</div>':'<div class="yb-okbox">必要な欄は入力されています。</div>';
+  }
+  $('#yb-build').addEventListener('click',function(){ buildPlan(); toast('計画書を作り直しました'); });
+
+  /* ---------- ④ 評価表 ---------- */
+  function evalRowsFromPlan(){
+    return state.kadai.filter(function(k){ return k.goal||k.propGoal; }).map(function(k){ return {goal:k.goal||k.propGoal, period:k.period||'', status:'',result:'',self:'',author:'',next:''}; });
+  }
+  function sheetEval(){
+    var rows=state.evals||evalRowsFromPlan();
+    if(!rows.length) rows=[{goal:'',period:'',status:'',result:'',self:'',author:'',next:''}];
+    var judges=['プラン継続','プラン変更','終了','介護給付','予防給付','介護予防・生活支援サービス事業','一般介護予防事業'];
+    var cj=state.evalCenter||'';
+    return '<div class="yb-sheet a4" data-sheet="eval">'+
+      '<div class="yb-head"><div></div><div class="t">介護予防支援・介護予防ケアマネジメント　サービス評価表</div><div class="marks">評価日　'+esc(val('f-evaldate'))+'</div></div>'+
+      '<table class="yb-f"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>'+
+      '<tr><th>利用者氏名</th><td contenteditable="true">'+esc(val('f-name'))+(val('f-name')?'　様':'')+'</td><th>計画作成者氏名</th><td contenteditable="true">'+esc(val('f-author'))+'</td></tr></table>'+
+      '<table class="yb-f" style="margin-top:6px"><colgroup><col style="width:17%"><col style="width:9%"><col style="width:18%"><col style="width:7%"><col style="width:15%"><col style="width:16%"><col style="width:18%"></colgroup>'+
+      '<tr><th>目標</th><th>評価期間</th><th>目標達成状況</th><th>目標<br>達成/<br>未達成</th><th>目標達成しない原因<br>(本人・家族の意見)</th><th>目標達成しない原因<br>(計画作成者の評価)</th><th>今後の方針</th></tr>'+
+      rows.map(function(r){ return '<tr style="height:90px">'+['goal','period','status','result','self','author','next'].map(function(k){
+        return '<td contenteditable="true"'+(k==='result'?' style="text-align:center"':'')+'>'+esc(r[k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</table>'+
+      '<table class="yb-f" style="margin-top:6px"><colgroup><col style="width:12%"><col style="width:38%"><col style="width:12%"><col style="width:38%"></colgroup>'+
+      '<tr><th>総合的な方針</th><td contenteditable="true" style="height:80px">'+esc(state.evalHoushin||'')+'</td>'+
+      '<th>地域包括支援<br>センター意見</th><td contenteditable="true">'+judges.map(function(j){ return (cj.indexOf(j)>-1?'■':'□')+j; }).join('　')+
+      (state.evalReason?'\n'+esc(state.evalReason):'')+'</td></tr></table></div>';
+  }
+  function buildEval(){ collectEdit(); $('#yb-eval-area').innerHTML=sheetEval(); }
+  $('#yb-eval-parse').addEventListener('click',function(){
+    var raw=val('yb-eval-paste'), box=$('#yb-eval-msg');
+    if(!raw.trim()){ box.innerHTML='<div class="yb-warnbox">貼り付け欄が空です。</div>'; return; }
+    if(raw.indexOf('[yobou-eval-v1]')<0 && raw.indexOf('[yobou-plan-v1]')>-1){ box.innerHTML='<div class="yb-warnbox">計画書の出力です。「① 入力」の貼り付け欄に貼り付けてください。</div>'; return; }
+    var r=parseEval(raw);
+    state.evals=r.evals.length?r.evals:null; state.evalHoushin=r.houshin; state.evalCenter=r.center; state.evalReason=r.reason;
+    if(r.date) setVal('f-evaldate',r.date);
+    buildEval();
+    box.innerHTML='<div class="yb-okbox">読み込みました:目標 '+r.evals.length+'件。</div>'+(r.found?'':'<div class="yb-warnbox">注意:バージョンタグ [yobou-eval-v1] が見つかりません。</div>');
+  });
+  $('#yb-eval-paste').addEventListener('paste',function(){ setTimeout(function(){ $('#yb-eval-parse').click(); },0); });
+  $('#yb-eval-reset').addEventListener('click',function(){ state.evals=null; state.evalHoushin=''; state.evalCenter=''; state.evalReason=''; setVal('yb-eval-paste',''); $('#yb-eval-msg').innerHTML=''; buildEval(); toast('計画書の目標から作り直しました'); });
+  $('#f-evaldate').addEventListener('input',function(){ buildEval(); });
+
+  /* ---------- 印刷 ---------- */
+  /* 印刷は専用の見えないiframeで行う(ほかのタブの内容が混ざらないように)。用紙サイズは帳票ごとに指定 */
+  function printSheet(sheet, page, title){
+    var css=(document.getElementById('yb-style')||{}).textContent||'';
+    var html='<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>'+title+'</title><style>'+css+
+      ' @page{size:'+page+';margin:8mm} body{margin:0;background:#fff} #yobou-app{padding:0;max-width:none} #yobou-app [contenteditable]{outline:none}'+
+      ' #yobou-app .yb-sheet{border:none;padding:0;margin:0;min-width:0 !important}</style></head><body><div id="yobou-app">'+sheet.outerHTML+'</div></body></html>';
+    /* 用紙1枚に収まるよう、印刷範囲(用紙から余白8mmを除いた大きさ)で組んでみて、はみ出す分だけ縮小する */
+    var mm=96/25.4, area=page.indexOf('A3')===0?[404,281]:[281,194];
+    var pw=Math.floor(area[0]*mm), ph=Math.floor(area[1]*mm);
+    var f=document.createElement('iframe');
+    f.style.cssText='position:fixed;left:-99999px;top:0;width:'+pw+'px;height:'+ph+'px;border:0;';
+    document.body.appendChild(f);
+    var d=f.contentWindow.document; d.open(); d.write(html); d.close();
+    setTimeout(function(){
+      try{ var h=d.documentElement.scrollHeight; if(h>ph) d.body.style.zoom=String(Math.floor(ph/h*1000)/1000*0.99); }catch(e){}
+      f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function(){ document.body.removeChild(f); },1000);
+    },300);
+  }
+  $('#yb-print-plan').addEventListener('click',function(){
+    var s=$('#yb-plan-area .yb-sheet'); if(!s){ buildPlan(); s=$('#yb-plan-area .yb-sheet'); }
+    printSheet(s,'A3 landscape','介護予防サービス・支援計画書');
+  });
+  $('#yb-print-eval').addEventListener('click',function(){
+    var s=$('#yb-eval-area .yb-sheet'); if(!s){ buildEval(); s=$('#yb-eval-area .yb-sheet'); }
+    printSheet(s,'A4 landscape','介護予防サービス評価表');
+  });
+
+  /* ---------- テキストでコピー(介護ソフトへの転記用) ---------- */
+  function planText(){
+    collectEdit();
+    var L=[];
+    L.push('■ 介護予防サービス・支援計画書');
+    L.push('【目標とする生活】','1日:'+val('e-life1'),'1年:'+val('e-life2'),'');
+    DOMAINS.forEach(function(d,i){ var o=state.domains[i];
+      L.push('【'+d.name+'】','現在の状況:'+o.now,'本人・家族の意欲・意向:'+o.wish,'領域における課題(背景・原因):'+o.issue,'課題:'+(o.has||'－'),''); });
+    state.kadai.forEach(function(k,i){
+      L.push('【課題'+(i+1)+'】');
+      KADAI_KEYS.forEach(function(kk){ L.push(KADAI_LABEL[kk[0]]+':'+(k[kk[0]]||'')); });
+      L.push('');
+    });
+    L.push('【健康状態について】',val('e-health'),'','【本来行うべき支援が実施できない場合】妥当な支援の実施に向けた方針',val('e-nosupport'),'','【総合的な方針:生活不活発病の改善・予防のポイント】',val('e-houshin'));
+    return L.join('\n');
+  }
+  $('#yb-copy-plan').addEventListener('click',function(){ copyText(planText()).then(function(){ toast('コピーしました(介護ソフトに貼り付けてください)'); },function(){ toast('コピーできませんでした'); }); });
+
+  /* ---------- ペルソナ(要支援の架空事例16〜20) ----------
+     samples.js の見本のうち、予防プラン([yobou-plan-v1])を持つものだけを一覧に出す。
+     選ぶと、課題整理総括表・意向・予防プランの見本が入る */
+  function yobouSamples(){ return (window.CM_SAMPLES||[]).filter(function(x){ return String(x.plan||'').indexOf('[yobou-plan-v1]')===0; }); }
+  function personaNo(x){ var m=/^v4-(\d+)$/.exec(x.id||''); return m? 15+(+m[1]) : 99; }
+  function mountPersonas(){
+    var sel=$('#yb-persona'), list=yobouSamples();
+    if(!list.length){ $('#personaRow').style.display='none'; return; }
+    list.sort(function(a,b){return personaNo(a)-personaNo(b);}).forEach(function(x){
+      var o=document.createElement('option'); o.value=x.id;
+      o.textContent=String(personaNo(x)).padStart(2,'0')+' '+x.name+'さん('+x.level+')|'+x.label; sel.appendChild(o);
+    });
+    sel.addEventListener('change',function(){ var id=sel.value; sel.value=''; if(id) pickPersona(id); });
+  }
+  function pickPersona(id){
+    var x=yobouSamples().filter(function(v){return v.id===id;})[0];
+    if(!x){ toast('このペルソナは要介護のため、予防プランの見本はありません(課題整理総括表・ケアプランのタブで使えます)'); return; }
+    if(val('yb-paste').trim() && !confirm('入力中の内容を、ペルソナの内容で置き換えますか？')) return;
+    setVal('f-name',x.name+'(テスト)'); setVal('f-wish',x.wish); setVal('f-issue',x.issue);
+    setVal('f-nintei',''); setVal('f-kikan',''); setVal('f-level',x.level); setVal('f-jigyo','');
+    setVal('yb-paste',x.plan); $('#yb-parse').click();
+    $('#yb-pull-msg').textContent='ペルソナ(架空の事例)の課題整理総括表と意向を入れました。';
+    toast(String(personaNo(x)).padStart(2,'0')+' '+x.name+'さんの見本を読み込みました');
+  }
+  /* 認定情報ビューア(personas.js)の「この人の予防プラン案を入力」ボタンから呼ばれる */
+  window.cmPickSample=pickPersona;
+  window.cmPersonaUseLabel='この人の予防プラン案を入力';
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mountPersonas); else mountPersonas();
+
+  /* ---------- タブの入れ物(caremanager-tools.html)との連携 ---------- */
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent) return;
+    var d=e.data; if(!d||d.cmTool!=='hub') return;
+    if(d.type==='flush'){ collectEdit(); }
+    else if(d.type==='sync'){
+      if(d.field==='userName') setVal('f-name',d.value||'');
+      else if(d.field==='wishText') setVal('f-wish',d.value||'');
+    }
+    else if(d.type==='issue-data'){
+      clearTimeout(pullTimer);
+      var txt=String(d.text||'').trim();
+      if(!txt){ $('#yb-pull-msg').textContent='課題整理総括表のタブに、まだ出力が貼り付けられていません。'; return; }
+      setVal('f-issue',txt);
+      if(d.wish) setVal('f-wish',d.wish);
+      if(d.name && !val('f-name')) setVal('f-name',d.name);
+      $('#yb-pull-msg').textContent='取り込みました(課題整理総括表'+(d.wish?'と意向':'')+')。';
+    }
+  });
+  /* 利用者名・意向をほかのタブにも反映 */
+  [['f-name','userName'],['f-wish','wishText']].forEach(function(p){
+    var el=$('#'+p[0]);
+    el.addEventListener('input',function(){ if(window.parent!==window) window.parent.postMessage({cmTool:'yobou',type:'sync',field:p[1],value:el.value},'*'); });
+  });
+
+  /* ---------- 初期化 ---------- */
+  renderEdit();
+})();
+</script>
+</body>
+</html>

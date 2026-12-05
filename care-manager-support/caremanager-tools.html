@@ -10,7 +10,9 @@
          /* ケアプラン(第1・2表)タブの配色。色味の微調整はここだけで行う */
          --plan-bg:#EAF3FB; --plan-pale:#CFE3F5; --plan-accent:#2F6EA8;
          /* 施設プラン(第1〜4表)タブの配色。色味の微調整はここだけで行う */
-         --fac-bg:#F6F1E7; --fac-pale:#EADFC8; --fac-accent:#8A5A1F; }
+         --fac-bg:#F6F1E7; --fac-pale:#EADFC8; --fac-accent:#8A5A1F;
+         /* 予防プラン(要支援1・2)タブの配色。色味の微調整はここだけで行う */
+         --yob-bg:#F3EFF8; --yob-pale:#E3DAF0; --yob-accent:#5E4A8C; }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
   body{display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font-family:var(--gothic);}
@@ -55,6 +57,13 @@
   #tab-shisetsu[aria-selected="true"]{background:var(--fac-accent); border-color:var(--fac-accent); color:#fff;}
   #tab-shisetsu .sub{font-size:11.5px; margin-left:4px; opacity:.85;}
   #f-shisetsu{background:var(--fac-bg);}
+  /* 予防プランタブを開いているときは薄いラベンダー(要支援の様式だと見分けやすくするため) */
+  body[data-active="yobou"]{background:var(--yob-bg);}
+  body[data-active="yobou"] .tabbar{border-bottom-color:var(--yob-accent);}
+  #tab-yobou:hover{background:var(--yob-pale);}
+  #tab-yobou[aria-selected="true"]{background:var(--yob-accent); border-color:var(--yob-accent); color:#fff;}
+  #tab-yobou .sub{font-size:11.5px; margin-left:4px; opacity:.85;}
+  #f-yobou{background:var(--yob-bg);}
   @media (max-width:700px){ .hint{display:none;} .tab{padding:8px 12px; font-size:14px;} .badge{margin-left:auto; white-space:normal;}
     .brand{order:0;} .tabbar::before{display:none;}
     .ext-links{order:-1; flex-basis:100%; justify-content:flex-end; margin-bottom:6px;}
@@ -68,6 +77,7 @@
     <button class="tab" role="tab" id="tab-issue" aria-controls="f-issue" aria-selected="true"><span class="num">1</span>課題整理総括表<span class="new">結果が届きました</span></button>
     <button class="tab" role="tab" id="tab-plan" aria-controls="f-plan" aria-selected="false"><span class="num">2</span>ケアプラン(第1・2表)<span class="new">結果が届きました</span></button>
     <button class="tab" role="tab" id="tab-shisetsu" aria-controls="f-shisetsu" aria-selected="false"><span class="num">3</span>施設プラン<span class="sub">(特養・老健 第1〜4表)</span></button>
+    <button class="tab" role="tab" id="tab-yobou" aria-controls="f-yobou" aria-selected="false"><span class="num">4</span>予防プラン<span class="sub">(要支援1・2)</span></button>
     <span class="hint">タブを切り替えても入力内容は消えません(ページを閉じる・再読み込みすると消えます)</span>
     <span class="badge">ブラウザ内で処理 ・ データは送信・保存されません</span>
     <span class="ext-links">
@@ -79,12 +89,14 @@
     <iframe id="f-issue" src="caremanager-tools-issue.html" title="課題整理総括表 転記アシスト"></iframe>
     <iframe id="f-plan" src="caremanager-tools-plan.html" title="ケアプラン転記アシスト" hidden></iframe>
     <iframe id="f-shisetsu" src="caremanager-tools-shisetsu.html" title="施設ケアプラン転記アシスト" hidden></iframe>
+    <iframe id="f-yobou" src="caremanager-tools-yobou.html" title="介護予防プラン転記アシスト" hidden></iframe>
   </div>
 <script>
 const tabs={issue:{tab:document.getElementById('tab-issue'),fr:document.getElementById('f-issue')},
             plan:{tab:document.getElementById('tab-plan'),fr:document.getElementById('f-plan')},
-            shisetsu:{tab:document.getElementById('tab-shisetsu'),fr:document.getElementById('f-shisetsu')}};
-const ORDER=['issue','plan','shisetsu'];
+            shisetsu:{tab:document.getElementById('tab-shisetsu'),fr:document.getElementById('f-shisetsu')},
+            yobou:{tab:document.getElementById('tab-yobou'),fr:document.getElementById('f-yobou')}};
+const ORDER=['issue','plan','shisetsu','yobou'];
 function show(key){
   Object.entries(tabs).forEach(([k,o])=>{ const on=k===key; o.tab.setAttribute('aria-selected',on); o.fr.hidden=!on; });
   document.body.dataset.active=key;
@@ -96,7 +108,8 @@ function show(key){
 tabs.issue.tab.addEventListener('click',()=>show('issue'));
 tabs.plan.tab.addEventListener('click',()=>show('plan'));
 tabs.shisetsu.tab.addEventListener('click',()=>show('shisetsu'));
-/* 左右の矢印キーでタブを順に切り替える(3つのタブを順番に回る) */
+tabs.yobou.tab.addEventListener('click',()=>show('yobou'));
+/* 左右の矢印キーでタブを順に切り替える(4つのタブを順番に回る) */
 document.querySelector('.tabbar').addEventListener('keydown',e=>{
   if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
   const cur=ORDER.indexOf(document.body.dataset.active);
@@ -105,6 +118,7 @@ document.querySelector('.tabbar').addEventListener('keydown',e=>{
 });
 if(location.hash==='#plan') show('plan');
 if(location.hash==='#shisetsu') show('shisetsu');
+if(location.hash==='#yobou') show('yobou');
 
 /* 貼り付けた内容の振り分け:一方のタブに貼られた、もう一方のタブの分を届ける
    (課題整理総括表とケアプランの間だけ。施設プランのタブは別の利用者を扱うことが多いため、振り分け・同期の対象外) */
@@ -118,14 +132,25 @@ window.addEventListener('message',e=>{
   if(tabs[to].fr.hidden) tabs[to].tab.classList.add('has-new');
 });
 
-/* 利用者名・意向の同期(どちらのタブで入力しても、もう一方に反映) */
+/* 利用者名・意向の同期(課題整理総括表・ケアプラン・予防プランのどのタブで入力しても、ほかのタブに反映。
+   予防プランのタブには利用者名と意向だけを送る) */
 window.addEventListener('message',e=>{
   const d=e.data; if(!d||d.type!=='sync') return;
-  let to=null;
-  if(e.source===tabs.issue.fr.contentWindow && d.cmTool==='issue') to=tabs.plan.fr;
-  else if(e.source===tabs.plan.fr.contentWindow && d.cmTool==='plan') to=tabs.issue.fr;
-  if(!to) return;
-  to.contentWindow.postMessage({cmTool:'hub',type:'sync',field:d.field,value:d.value},'*');
+  const from=['issue','plan','yobou'].find(k=>e.source===tabs[k].fr.contentWindow && d.cmTool===k);
+  if(!from) return;
+  let to=from==='issue'?['plan','yobou']:from==='plan'?['issue','yobou']:['issue','plan'];
+  if(d.field!=='userName' && d.field!=='wishText') to=to.filter(k=>k!=='yobou');
+  to.forEach(k=>tabs[k].fr.contentWindow.postMessage({cmTool:'hub',type:'sync',field:d.field,value:d.value},'*'));
+});
+
+/* 予防プランのタブから「課題整理総括表を取り込む」を押したとき:課題整理総括表のタブに内容を問い合わせ、返事を予防プランのタブへ届ける */
+window.addEventListener('message',e=>{
+  const d=e.data; if(!d) return;
+  if(d.type==='request-issue' && d.cmTool==='yobou' && e.source===tabs.yobou.fr.contentWindow){
+    tabs.issue.fr.contentWindow.postMessage({cmTool:'hub',type:'get-issue'},'*');
+  } else if(d.type==='issue-data' && d.cmTool==='issue' && e.source===tabs.issue.fr.contentWindow){
+    tabs.yobou.fr.contentWindow.postMessage({cmTool:'hub',type:'issue-data',text:d.text||'',wish:d.wish||'',name:d.name||''},'*');
+  }
 });
 
 /* 入力途中で閉じようとしたときの確認 */

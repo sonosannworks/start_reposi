@@ -1,5 +1,5 @@
 /* =====================================================
-   ペルソナ(架空事例)15件の認定情報ビューア
+   ペルソナ(架空事例)20件の認定情報ビューア(16〜20は要支援)
    ・「クリア」ボタンの左隣に「ペルソナの認定情報を見る」ボタンを追加
    ・押すと窓が開き、左の一覧から選んだペルソナの認定情報PDFを表示
    ・PDFは同じフォルダの personas/ に置く(ファイル名は下の一覧と合わせる)
@@ -8,7 +8,7 @@
 (function(){
   const DIR='personas/';
   /* PDFとデータ(personas/*.js)のバージョン。中身を作り直したら、この値を変える(ブラウザに残った古いファイルを使わせないため) */
-  const VER='20261030';
+  const VER='20261129';
   const PERSONAS=[
     {no:1,  name:'森田 静江', kana:'もりた しずえ', age:80, sex:'女性', level:'要介護1', app:'新規申請', family:'夫(83歳)と二人暮らし(老老世帯)', file:'persona_01_morita_shizue.pdf'},
     {no:2,  name:'岡本 輝夫', kana:'おかもと てるお', age:76, sex:'男性', level:'要介護1', app:'更新申請(前回:要介護1)', family:'独居、長女は県外', file:'persona_02_okamoto_teruo.pdf'},
@@ -24,7 +24,13 @@
     {no:12, name:'木村 正一',   kana:'きむら しょういち', age:78, sex:'男性', level:'要介護1', app:'新規申請', family:'妻と二人暮らし', file:'persona_12_kimura_shoichi.pdf'},
     {no:13, name:'中村 ハル子', kana:'なかむら はるこ', age:79, sex:'女性', level:'要介護2', app:'新規申請(退院前)', family:'長男家族と同居', file:'persona_13_nakamura_haruko.pdf'},
     {no:14, name:'小田 茂',     kana:'おだ しげる', age:84, sex:'男性', level:'要介護3', app:'区分変更申請(前回:要介護1)', family:'妻と二人暮らし', file:'persona_14_oda_shigeru.pdf'},
-    {no:15, name:'林 トミ',     kana:'はやし とみ', age:88, sex:'女性', level:'要介護5', app:'更新申請(前回:要介護5)', family:'長男夫婦と同居', file:'persona_15_hayashi_tomi.pdf'}
+    {no:15, name:'林 トミ',     kana:'はやし とみ', age:88, sex:'女性', level:'要介護5', app:'更新申請(前回:要介護5)', family:'長男夫婦と同居', file:'persona_15_hayashi_tomi.pdf'},
+    /* 要支援のペルソナ(予防プランのタブで使う) */
+    {no:16, name:'山下 キヨ子', kana:'やました きよこ', age:78, sex:'女性', level:'要支援1', app:'新規申請', family:'一人暮らし、次女が週1回訪問', file:'persona_16_yamashita_kiyoko.pdf'},
+    {no:17, name:'中村 正男', kana:'なかむら まさお', age:82, sex:'男性', level:'要支援1', app:'新規申請', family:'妻と死別し一人暮らし、長女は市外', file:'persona_17_nakamura_masao.pdf'},
+    {no:18, name:'田中 トミ', kana:'たなか とみ', age:85, sex:'女性', level:'要支援2', app:'更新申請(前回:要支援2)', family:'長男夫婦・孫と同居、日中独居', file:'persona_18_tanaka_tomi.pdf'},
+    {no:19, name:'佐々木 勇', kana:'ささき いさむ', age:76, sex:'男性', level:'要支援2', app:'新規申請(退院後)', family:'妻(73歳)と二人暮らし', file:'persona_19_sasaki_isamu.pdf'},
+    {no:20, name:'小野 和子', kana:'おの かずこ', age:81, sex:'女性', level:'要支援2', app:'更新申請(前回:要支援1)', family:'一人暮らし(団地2階)、長女は県外', file:'persona_20_ono_kazuko.pdf'}
   ];
 
   const CSS=`
@@ -94,7 +100,7 @@
     const dlg=document.createElement('dialog'); dlg.id='pvDlg'; dlg.setAttribute('aria-label','ペルソナの認定情報');
     dlg.innerHTML=
       '<div class="pv-wrap">'
-      +'<div class="pv-head"><h2>ペルソナの認定情報(15件)</h2><span class="pv-tag">すべて架空の事例です</span>'
+      +'<div class="pv-head"><h2>ペルソナの認定情報('+PERSONAS.length+'件)</h2><span class="pv-tag">すべて架空の事例です</span>'
       +'<button type="button" class="pv-close" aria-label="閉じる">×</button></div>'
       +'<div class="pv-list" role="list">'
       + PERSONAS.map((p,i)=>'<button type="button" class="pv-item" role="listitem" data-i="'+i+'">'
@@ -110,7 +116,7 @@
       +'<button type="button" id="pvUse" hidden>この人の評価結果を入力</button>'
       +'<a id="pvOpen" target="_blank" rel="noopener">別タブで開く</a>'
       +'<a id="pvDl" class="primary" download>PDFを保存(AIに添付用)</a></div>'
-      +'<div class="pv-note">このPDFをAIに添付して、課題整理総括表・ケアプランのSkillを試せます。ペルソナはすべて架空の人物で、実在の方とは関係ありません。</div>'
+      +'<div class="pv-note">このPDFをAIに添付して、課題整理総括表・ケアプラン・予防プランのSkillを試せます。ペルソナはすべて架空の人物で、実在の方とは関係ありません。</div>'
       +'<div class="pv-note" id="pvMsg" hidden></div>'
       +'<iframe id="pvFrame" title="認定情報PDF"></iframe>'
       +'<div class="pv-noinline" id="pvNoInline" hidden><p>スマホでは、この画面の中にPDFを表示できません。『別タブで開く』から見るか、『PDFを保存』で保存してください。</p></div>'
@@ -171,13 +177,13 @@
     }
     items.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
     /* 「この人の評価結果を入力」:ペルソナの入力欄(samples.js)と同じ番号の事例を読み込む */
-    const sid=p=>p.no<=10 ? 'v3-'+String(p.no).padStart(2,'0') : 'v2-'+String(p.no-10).padStart(2,'0');
+    const sid=p=>p.no<=10 ? 'v3-'+String(p.no).padStart(2,'0') : p.no<=15 ? 'v2-'+String(p.no-10).padStart(2,'0') : 'v4-'+String(p.no-15).padStart(2,'0');
     const use=document.getElementById('pvUse');
     use.addEventListener('click',()=>{ const p=PERSONAS[cur]; if(!p || !window.cmPickSample) return; dlg.close(); window.cmPickSample(sid(p)); });
     function setupUse(){   // ペルソナの入力欄が使えるときだけ表示(窓を開くたびに確認)
       const ok=!!(window.cmPickSample && (window.CM_SAMPLES||[]).length);
       use.hidden=!ok;
-      if(ok) use.textContent=(typeof OWN_KEY!=='undefined' && OWN_KEY==='plan')?'この人のケアプラン案を入力':'この人の評価結果を入力';
+      if(ok) use.textContent=window.cmPersonaUseLabel ? window.cmPersonaUseLabel : (typeof OWN_KEY!=='undefined' && OWN_KEY==='plan')?'この人のケアプラン案を入力':'この人の評価結果を入力';
     }
     const tg=document.getElementById('pvToggle');
     function setWide(on){ dlg.classList.toggle('pv-wide',on); tg.textContent=on?'一覧を表示':'一覧を隠して大きく表示'; try{ localStorage.setItem('cmPersonaWide',on?'1':''); }catch(e){} }
